@@ -1,0 +1,501 @@
+patientunitstayid,patienthealthsystemstayid,gender,age,hospitalid,wardid,apacheadmissiondx,admissionheight,hospitaladmitoffset,hospitaldischargeoffset,hospitaldischargestatus,unittype,unitadmitsource,unitvisitnumber,unitstaytype,admissionweight,unitdischargeoffset,unitdischargestatus,uniquepid,age_top_coded
+149714,135537,Female,90.0,60,83,,157.5,-1187,1798,Alive,Med-Surg ICU,ICU to SDU,2,stepdown/other,,683,Alive,002-11569,True
+151867,137216,Male,44.0,68,103,"GI perforation/rupture, surgery for",172.7,-252,6975,Alive,SICU,Operating Room,1,admit,,1883,Alive,002-10323,False
+151900,137239,Female,66.0,73,97,"Sepsis, pulmonary",165.1,-23,6355,Alive,MICU,Emergency Department,1,admit,86.8,3460,Alive,002-10052,False
+157016,141169,Female,23.0,63,95,"GI medical, other",162.6,-3331,4172,Alive,Med-Surg ICU,Floor,1,admit,63.5,4172,Alive,002-10034,False
+162841,145648,Female,84.0,59,91,"Sepsis, pulmonary",160.0,-3933,11763,Alive,Med-Surg ICU,Floor,2,readmit,78.8,3431,Alive,002-10922,False
+166175,148266,Male,60.0,60,83,"Sepsis, cutaneous/soft tissue",185.4,-24,10037,Alive,Med-Surg ICU,Emergency Department,1,admit,107.9,1175,Alive,002-10659,False
+166853,148781,Male,68.0,58,108,Encephalopathies (excluding hepatic),172.7,-17,9578,Alive,Med-Surg ICU,Emergency Department,1,admit,83.9,1207,Alive,002-12480,False
+169525,150828,Female,59.0,73,92,"Endarterectomy, carotid",162.6,-14,4334,Alive,CTICU,Operating Room,1,admit,74.1,2895,Alive,002-10187,False
+169975,151162,Male,56.0,69,98,,157.5,-2969,1940,Alive,Med-Surg ICU,ICU to SDU,2,stepdown/other,,562,Alive,002-10287,False
+171925,152682,Male,80.0,61,120,"Bleeding, upper GI",177.8,-12,4310,Alive,Med-Surg ICU,Emergency Department,1,admit,71.2,1367,Alive,002-1185,False
+175111,155172,Female,75.0,67,109,"CVA, cerebrovascular accident/stroke",152.4,-21,4617,Alive,Med-Surg ICU,Emergency Department,1,admit,62.1,1289,Alive,002-11182,False
+176504,156255,Male,87.0,66,90,"Bleeding, lower GI",175.3,-1,4211,Alive,Med-Surg ICU,Emergency Department,1,admit,79.4,1518,Alive,002-10257,False
+181717,160310,Male,77.0,68,103,,167.0,-249,803,Alive,SICU,ICU to SDU,2,stepdown/other,,748,Alive,002-12289,False
+181907,160463,Female,90.0,69,98,,162.9,-1479,961,Alive,Med-Surg ICU,ICU to SDU,2,stepdown/other,,961,Alive,002-1125,True
+184757,162659,Female,81.0,73,97,"Fistula/abscess, surgery for (not inflammatory bowel disease)",162.6,-18989,20188,Alive,MICU,Operating Room,1,admit,54.6,7114,Alive,002-1012,False
+190446,167147,Female,60.0,61,120,"Sepsis, cutaneous/soft tissue",162.6,-10,7370,Alive,Med-Surg ICU,Emergency Department,1,admit,71.66,2363,Alive,002-13199,False
+192233,168546,Female,55.0,63,95,Cranioplasty and complications from previous craniotomies,162.6,-5,4201,Alive,Med-Surg ICU,Operating Room,1,admit,76.0,2876,Alive,002-10067,False
+197616,172762,Female,69.0,63,95,,160.0,-1071,19089,Alive,Med-Surg ICU,ICU to SDU,2,stepdown/other,,502,Alive,002-10148,False
+204602,178200,Female,29.0,66,90,"Cardiovascular medical, other",162.6,-4854,18918,Alive,Med-Surg ICU,Floor,1,admit,88.5,1196,Alive,002-10018,False
+205061,178570,Male,78.0,71,87,"Bleeding-upper GI, surgery for",172.7,-7,10218,Alive,Med-Surg ICU,Operating Room,1,admit,,3458,Alive,002-10263,False
+216950,187781,Female,46.0,73,102,"Hemorrhage/hematoma, intracranial",154.9,-8554,34776,Alive,Neuro ICU,Other ICU,2,transfer,,15003,Alive,002-10076,False
+218742,189145,Female,69.0,73,100,"Neoplasm, neurologic",152.4,-2,7802,Alive,Neuro ICU,Emergency Department,1,admit,68.0,5180,Alive,002-10063,False
+221131,190993,Male,83.0,71,87,"Endarterectomy, carotid",175.3,0,1337,Alive,Med-Surg ICU,Operating Room,1,admit,,1203,Alive,002-10249,False
+229383,197421,Male,60.0,68,103,"Infarction, acute myocardial (MI)",179.1,0,2310,Alive,SICU,Emergency Department,1,admit,78.0,2310,Alive,002-11639,False
+235043,201818,Female,69.0,60,83,"Sepsis, pulmonary",167.6,-354,11124,Alive,Med-Surg ICU,Floor,1,admit,100.6,2645,Alive,002-1105,False
+242895,207993,Male,80.0,108,136,"Rhythm disturbance (atrial, supraventricular)",170.18,42,4397,Alive,Med-Surg ICU,Floor,1,admit,101.2,3023,Alive,003-10368,False
+246997,211654,Male,62.0,92,143,Emphysema/bronchitis,172.7,-9,5259,Alive,Med-Surg ICU,Emergency Department,1,admit,50.1,3797,Alive,003-10109,False
+249328,213759,Male,87.0,83,160,Cystectomy for neoplasm,170.2,-46,20362,Alive,Med-Surg ICU,Operating Room,1,admit,95.5,20148,Alive,003-16729,False
+250724,215003,Female,50.0,79,133,Cardiac arrest (with or without respiratory arrest; for respiratory arrest see Respiratory System),167.6,-79,9395,Alive,Med-Surg ICU,Emergency Department,1,admit,110.2,6133,Alive,003-10024,False
+260961,224196,Male,71.0,95,126,"Bleeding, GI-location unknown",172.7,-1,4364,Alive,Med-Surg ICU,Emergency Department,1,admit,90.7,3047,Alive,003-10552,False
+261520,224700,Male,78.0,92,143,Cardiac arrest (with or without respiratory arrest; for respiratory arrest see Respiratory System),165.1,-63,3262,Expired,Med-Surg ICU,Emergency Department,1,admit,103.1,3262,Expired,003-10438,False
+264276,227184,Male,37.0,92,143,"Sepsis, pulmonary",188.0,-2206,16696,Alive,Med-Surg ICU,Floor,1,admit,129.1,16702,Alive,003-10535,False
+264901,227749,Male,81.0,108,136,"CHF, congestive heart failure",180.3,-26,8571,Alive,Med-Surg ICU,Direct Admit,1,admit,113.7,5875,Alive,003-11088,False
+268932,231354,Male,52.0,79,133,Emphysema/bronchitis,177.8,0,6155,Alive,Med-Surg ICU,Direct Admit,1,admit,73.6,970,Alive,003-1035,False
+276562,238158,Male,66.0,108,136,"Bleeding, upper GI",182.9,-29,3080,Expired,Med-Surg ICU,Emergency Department,1,admit,105.7,3080,Expired,003-10799,False
+276594,238190,Male,52.0,92,143,Chest/extremity trauma,180.3,-1522,4615,Alive,Med-Surg ICU,Emergency Department,1,admit,102.1,1338,Alive,003-10565,False
+284265,245114,Male,66.0,108,136,"Rhythm disturbance (atrial, supraventricular)",180.34,-1334,2864,Alive,Med-Surg ICU,Floor,1,admit,93.8,1474,Alive,003-10472,False
+289502,249794,Female,62.0,108,136,"Rhythm disturbance (atrial, supraventricular)",160.0,-155,7258,Alive,Med-Surg ICU,Emergency Department,1,admit,95.5,4642,Alive,003-10003,False
+290122,250349,Male,67.0,92,143,"Vascular medical, other",180.34,-4516,839,Alive,Med-Surg ICU,Floor,1,admit,86.18,839,Alive,003-1025,False
+292154,252185,Female,81.0,93,170,"Sepsis, GI",162.6,-489,1653,Alive,Med-Surg ICU,Emergency Department,1,admit,74.8,1653,Alive,003-16531,False
+300007,259249,Male,54.0,95,126,"Chest pain, unknown origin",182.9,-19,1071,Alive,Med-Surg ICU,Emergency Department,1,admit,75.3,1071,Alive,003-11377,False
+300385,259591,Male,26.0,83,160,Seizures (primary-no structural brain disease),182.8,-21,1961,Alive,Med-Surg ICU,Emergency Department,1,admit,104.3,1961,Alive,003-11560,False
+302668,261617,Male,80.0,83,160,"Effusions, pleural",177.8,-1115,9360,Expired,Med-Surg ICU,Floor,1,admit,103.37,4552,Alive,003-16144,False
+311043,268963,Female,63.0,110,251,Diabetic ketoacidosis,157.0,-231,9956,Alive,Med-Surg ICU,Emergency Department,1,admit,58.51,4247,Alive,004-10043,False
+332253,286365,Male,45.0,110,185,"Bleeding, GI-location unknown",182.9,-185,3347,Alive,CCU-CTICU,Emergency Department,1,admit,111.7,1937,Alive,004-10249,False
+335868,289359,Female,72.0,122,212,"Angina, unstable (angina interferes w/quality of life or meds are tolerated poorly)",149.8,-7,4392,Alive,Cardiac ICU,Direct Admit,1,admit,67.7,2902,Alive,004-1002,False
+341322,293802,Female,73.0,110,185,"Pneumonia, bacterial",170.2,-233,2765,Alive,CCU-CTICU,Emergency Department,1,admit,72.57,2765,Alive,004-10383,False
+342371,294636,Male,21.0,120,248,Appendectomy,167.1,-458,3904,Alive,Med-Surg ICU,Operating Room,1,admit,86.1,1174,Alive,004-10675,False
+345142,296922,Female,77.0,131,227,Weaning from mechanical ventilation (transfer from other unit or hospital only),162.6,0,47509,Alive,Med-Surg ICU,Other Hospital,1,admit,134.8,47509,Alive,004-13216,False
+349322,300342,Male,70.0,125,174,"Sepsis, renal/UTI (including bladder)",170.2,-161,3197,Alive,Med-Surg ICU,Emergency Department,1,admit,139.2,3192,Alive,004-1262,False
+350263,301129,Male,58.0,133,176,Emphysema/bronchitis,180.3,0,6827,Alive,Med-Surg ICU,,1,admit,74.4,6827,Alive,004-10577,False
+350437,301273,Male,34.0,138,195,"Bleeding, upper GI",175.3,-19,2202,Alive,Med-Surg ICU,Emergency Department,1,admit,85.9,834,Alive,004-15711,False
+356949,306641,Male,23.0,112,252,Diabetic ketoacidosis,172.7,-401,5440,Alive,Med-Surg ICU,Emergency Department,1,admit,86.2,2458,Alive,004-10164,False
+369237,316739,Male,44.0,112,252,"Sepsis, renal/UTI (including bladder)",175.2,-247,4070,Alive,Med-Surg ICU,Emergency Department,1,admit,108.8,2840,Alive,004-10342,False
+373392,320123,Male,39.0,125,174,"Sepsis, GI",167.6,-127,9251,Alive,Med-Surg ICU,Emergency Department,1,admit,69.0,5001,Alive,004-12574,False
+374770,321275,Male,26.0,115,187,Diabetic ketoacidosis,170.2,-590,2668,Alive,Med-Surg ICU,Emergency Department,1,admit,70.05,2512,Alive,004-16896,False
+375854,322174,Male,42.0,131,227,"Bleeding, GI-location unknown",172.7,-6509,143016,Alive,Med-Surg ICU,Floor,1,admit,99.5,52529,Alive,004-15751,False
+379570,325235,Female,30.0,133,176,"Angina, unstable (angina interferes w/quality of life or meds are tolerated poorly)",170.2,-192,3578,Alive,Med-Surg ICU,Emergency Department,1,admit,150.0,2118,Alive,004-11150,False
+383124,328135,Female,22.0,138,195,"Obstruction-airway (i.e., acute epiglottitis, post-extubation edema, foreign body, etc)",172.7,-8662,2699,Alive,Med-Surg ICU,Operating Room,1,admit,59.0,1469,Alive,004-10432,False
+389048,332981,Female,,120,248,"Bleeding, upper GI",157.5,-231,3867,Alive,Med-Surg ICU,Emergency Department,1,admit,64.9,1197,Alive,004-12762,False
+389703,333522,Female,72.0,131,227,"Sepsis, cutaneous/soft tissue",165.1,0,10250,Expired,Med-Surg ICU,Other Hospital,1,admit,110.3,10250,Expired,004-15269,False
+395649,338443,Male,58.0,133,176,"Chest pain, unknown origin",180.3,-185,801,Alive,Med-Surg ICU,Emergency Department,1,admit,68.1,791,Alive,004-10577,False
+399074,341241,Female,38.0,120,248,"Overdose, street drugs (opiates, cocaine, amphetamine)",170.2,-69,786,Alive,Med-Surg ICU,Emergency Department,1,admit,111.5,786,Alive,004-13149,False
+399455,341551,Female,27.0,112,252,"Overdose, other toxin, poison or drug",172.7,-204,2611,Alive,Med-Surg ICU,Emergency Department,1,admit,61.9,1686,Alive,004-11922,False
+402918,344345,Female,65.0,110,185,"Hypertension, uncontrolled (for cerebrovascular accident-see Neurological System)",165.1,-268,499,Alive,CCU-CTICU,Emergency Department,1,admit,93.75,499,Alive,004-10053,False
+404832,345909,Female,21.0,125,174,"Overdose, sedatives, hypnotics, antipsychotics, benzodiazepines",,-228,2389,Alive,Med-Surg ICU,Emergency Department,1,admit,43.0,2389,Alive,004-109,False
+405340,346335,Male,58.0,133,176,"Pneumonia, bacterial",180.3,-1084,2325,Alive,Med-Surg ICU,Emergency Department,1,admit,71.7,936,Alive,004-10577,False
+405746,346677,Female,51.0,122,236,"Thrombosis, vascular (deep vein)",157.5,-1261,15414,Alive,Med-Surg ICU,Floor,1,admit,100.9,5698,Alive,004-10117,False
+425870,363090,Male,76.0,141,307,"Sepsis, other",162.6,-121,18202,Alive,Med-Surg ICU,Emergency Department,1,admit,66.7,4345,Alive,005-10445,False
+431760,367809,Female,56.0,142,285,"Cholecystectomy/cholangitis, surgery for (gallbladder removal)",167.6,-11657,15887,Alive,CTICU,Floor,1,admit,72.5,1916,Alive,005-10327,False
+447543,380669,Male,80.0,143,259,"Sepsis, unknown",167.6,-54,25659,Expired,Med-Surg ICU,Emergency Department,1,admit,61.2,9234,Alive,005-10606,False
+453326,385410,Male,85.0,143,259,"CHF, congestive heart failure",167.6,-85,5095,Alive,Med-Surg ICU,Emergency Department,1,admit,54.9,4033,Alive,005-10707,False
+454240,386159,Female,58.0,140,261,"Effusions, pleural",170.2,-342,6950,Alive,Med-Surg ICU,Emergency Department,1,admit,64.4,1455,Alive,005-12359,False
+468560,397663,Male,29.0,140,261,Acid-base/electrolyte disturbance,182.9,-165,3941,Alive,Med-Surg ICU,Emergency Department,1,admit,122.4,1239,Alive,005-10705,False
+490809,415744,Male,71.0,142,285,"Pneumonia, other",182.9,-306,24596,Alive,CTICU,Emergency Department,1,admit,79.3,4854,Alive,005-10106,False
+494366,418653,Female,82.0,140,261,"Sepsis, renal/UTI (including bladder)",152.4,-34,7008,Alive,Med-Surg ICU,Emergency Department,1,admit,68.0,3133,Alive,005-11459,False
+496831,420664,Male,69.0,142,285,Aortic valve replacement (isolated),182.9,-56,5563,Alive,CTICU,Operating Room,1,admit,87.5,1475,Alive,005-10003,False
+498849,422331,Male,58.0,141,286,"Cardiovascular medical, other",180.3,-7260,8549,Alive,Cardiac ICU,Other ICU,2,transfer,122.1,1565,Alive,005-10193,False
+503222,425880,Male,82.0,140,261,"Pneumonia, bacterial",165.1,-45,1455,Expired,Med-Surg ICU,Emergency Department,1,admit,45.8,938,Alive,005-10383,False
+508973,430524,Female,87.0,142,290,"Bleeding, upper GI",154.9,-595,8279,Alive,Med-Surg ICU,Emergency Department,1,admit,64.4,2393,Alive,005-10261,False
+523787,442539,Female,83.0,143,259,Anemia,160.02,-164,11011,Alive,Med-Surg ICU,Emergency Department,1,admit,49.8,695,Alive,005-10505,False
+534579,451219,Male,79.0,175,417,Thoracotomy for pleural disease,172.7,-2138,10970,Alive,Med-Surg ICU,Operating Room,1,admit,64.9,4011,Alive,006-104411,False
+538214,453450,Male,82.0,179,398,"CHF, congestive heart failure",177.0,-349,5697,Alive,MICU,Emergency Department,1,stepdown/other,87.5,3761,Alive,006-102048,False
+558719,465720,Female,76.0,174,400,Emphysema/bronchitis,157.0,-119,10859,Alive,Med-Surg ICU,Emergency Department,1,admit,117.0,835,Alive,006-108476,False
+562305,467859,Male,28.0,146,374,Diabetic ketoacidosis,170.0,-96,1384,Alive,Med-Surg ICU,Emergency Department,1,admit,56.8,1384,Alive,006-100497,False
+568432,471519,Female,62.0,175,417,"Pneumonia, other",149.0,-106,1519,Alive,Med-Surg ICU,Emergency Department,1,admit,39.8,1519,Alive,006-106334,False
+580972,479013,Male,44.0,174,400,"Overdose, other toxin, poison or drug",170.0,-69,1427,Alive,Med-Surg ICU,Emergency Department,1,admit,78.3,1427,Alive,006-100340,False
+586648,482428,Male,76.0,154,394,"Coma/change in level of consciousness (for hepatic see GI, for diabetic see Endocrine, if related to cardiac arrest, see CV)",175.3,-139,8641,Alive,Med-Surg ICU,Emergency Department,1,admit,76.5,8641,Alive,006-101177,False
+587426,482908,Female,83.0,164,321,"Sepsis, renal/UTI (including bladder)",165.0,-8,3159,Expired,Med-Surg ICU,Emergency Department,1,admit,55.0,1797,Alive,006-115302,False
+589909,484389,Male,34.0,157,369,"Pneumonia, bacterial",175.0,-99,7119,Alive,Med-Surg ICU,Emergency Department,1,admit,115.8,2922,Alive,006-103364,False
+602216,491801,Male,40.0,174,400,,160.0,-44,5056,Alive,Med-Surg ICU,Emergency Department,1,stepdown/other,96.0,5056,Alive,006-111132,False
+616271,500264,Male,70.0,146,374,,178.0,-2675,7080,Alive,Med-Surg ICU,ICU to SDU,3,stepdown/other,,4100,Alive,006-103471,False
+616272,500264,Male,70.0,146,374,"Rhythm disturbance (atrial, supraventricular)",178.0,-871,8884,Alive,Med-Surg ICU,Floor,1,stepdown/other,66.3,1065,Alive,006-103471,False
+636187,512213,Male,29.0,146,374,Diabetic ketoacidosis,170.0,-122,1229,Alive,Med-Surg ICU,Emergency Department,1,admit,66.0,784,Alive,006-100497,False
+646514,518405,Female,90.0,179,398,"Rhythm disturbance (atrial, supraventricular)",154.9,-738,4208,Alive,MICU,Step-Down Unit (SDU),2,admit,58.1,1065,Alive,006-110061,True
+650416,520722,Male,66.0,171,377,,177.0,-15830,10124,Alive,Med-Surg ICU,ICU,3,stepdown/other,106.8,3133,Alive,006-101400,False
+681744,539538,Male,63.0,157,369,,198.1,-1441,2390,Expired,Med-Surg ICU,ICU,2,stepdown/other,75.4,360,Alive,006-101147,False
+692381,545856,Male,74.0,157,369,,175.0,-4645,6920,Alive,Med-Surg ICU,ICU to SDU,2,stepdown/other,64.0,734,Alive,006-101038,False
+717631,560973,Male,60.0,167,408,"Thoracotomy for benign tumor (i.e. mediastinal chest wall mass, thymectomy)",187.9,-3365,7970,Alive,CSICU,Operating Room,1,admit,87.1,964,Alive,006-100819,False
+733083,570194,Female,68.0,171,377,Cardiac arrest (with or without respiratory arrest; for respiratory arrest see Respiratory System),154.9,-25864,698,Expired,Med-Surg ICU,Floor,3,readmit,70.6,698,Expired,006-100205,False
+757202,584668,Male,90.0,148,347,,170.0,-3013,2786,Alive,MICU,ICU to SDU,2,stepdown/other,,522,Alive,006-100970,True
+758779,585621,Female,67.0,176,376,"Complications of prev. peripheral vasc. surgery,surgery for (i.e.ligation of bleeder, exploration and evacuation of hematoma, debridement, pseudoaneurysms, clots, fistula, etc.)",163.0,-5989,8964,Alive,Med-Surg ICU,Operating Room,1,admit,106.8,1405,Alive,006-100065,False
+769546,592152,Male,82.0,176,391,Emphysema/bronchitis,180.3,-95,1957,Alive,CSICU,Emergency Department,1,admit,65.4,338,Alive,006-100335,False
+785320,601631,Male,42.0,171,377,Diabetic ketoacidosis,183.0,-87,21055,Alive,Med-Surg ICU,Emergency Department,1,admit,145.0,3945,Alive,006-101509,False
+808118,615403,Female,74.0,146,374,,165.0,-17481,18777,Expired,Med-Surg ICU,ICU to SDU,2,stepdown/other,,2093,Alive,006-10166,False
+820642,622889,Male,28.0,146,374,Diabetic ketoacidosis,172.3,-137,1502,Alive,Med-Surg ICU,Emergency Department,1,admit,75.0,865,Alive,006-100497,False
+823557,624616,Male,62.0,146,374,Thoracotomy for thoracic/respiratory infection,177.8,-14428,10314,Alive,Med-Surg ICU,PACU,1,admit,71.7,400,Alive,006-102129,False
+827084,626702,Female,78.0,157,369,"GI obstruction, surgery for (including lysis of adhesions)",162.6,-4,8837,Expired,Med-Surg ICU,Operating Room,1,admit,69.5,2406,Alive,006-10190,False
+827085,626702,Female,78.0,157,369,"Hypovolemia (including dehydration, Do not include shock states)",162.6,-5307,3534,Expired,Med-Surg ICU,Floor,3,readmit,74.4,3534,Expired,006-10190,False
+837709,633168,Male,57.0,155,362,"Sepsis, GI",176.0,-7987,14916,Alive,Med-Surg ICU,Floor,2,readmit,67.6,3369,Alive,006-100399,False
+847126,638813,Female,32.0,176,376,"Neoplasm, neurologic",182.8,-2848,10113,Alive,Med-Surg ICU,Floor,1,admit,72.0,1069,Alive,006-100372,False
+850469,640809,Male,79.0,167,413,"Sepsis, pulmonary",160.0,-61,7764,Alive,Med-Surg ICU,Emergency Department,1,admit,50.0,1634,Alive,006-1004,False
+851094,641182,Male,64.0,154,317,"Obstruction-airway (i.e., acute epiglottitis, post-extubation edema, foreign body, etc)",169.0,-8,8474,Alive,Med-Surg ICU,Emergency Department,1,admit,93.8,1416,Alive,006-100602,False
+859033,645911,Female,67.0,176,312,Cellulitis and localized soft tissue infections,163.0,-2856,15325,Alive,Med-Surg ICU,ICU,2,transfer,100.7,3991,Alive,006-100065,False
+887817,663199,Female,80.0,176,391,Renal bleeding,165.1,-354,9542,Alive,CSICU,Emergency Department,1,admit,75.0,2550,Alive,006-100070,False
+892619,666149,Male,28.0,146,374,Diabetic ketoacidosis,172.0,-153,1219,Alive,Med-Surg ICU,Emergency Department,1,admit,55.0,1199,Alive,006-100497,False
+910050,676556,Male,67.0,157,369,,192.0,-4622,4607,Alive,Med-Surg ICU,ICU to SDU,2,stepdown/other,,1113,Alive,006-101726,False
+916395,680362,Female,66.0,167,324,,165.0,-3020,2970,,Neuro ICU,ICU to SDU,2,stepdown/other,,1757,Alive,006-100190,False
+925178,685640,Male,69.0,155,362,"Genitourinary surgery, other",177.8,-2035,11210,Alive,Med-Surg ICU,Operating Room,2,readmit,120.3,809,Alive,006-100613,False
+926316,686311,Female,78.0,154,394,,162.5,-27058,1877,Alive,Med-Surg ICU,ICU to SDU,4,stepdown/other,,1877,Alive,006-100175,False
+933278,690439,Male,44.0,157,369,Drug withdrawal,162.5,-27,6544,Alive,Med-Surg ICU,Emergency Department,1,admit,53.8,1880,Alive,006-101404,False
+942529,695927,Male,73.0,152,404,Tricuspid valve surgery,190.5,-10045,4338,Alive,CSICU,Operating Room,1,admit,85.0,1090,Alive,006-101907,False
+958499,705532,Male,28.0,146,374,"Sepsis, cutaneous/soft tissue",177.0,-732,4791,Alive,Med-Surg ICU,Emergency Department,1,admit,54.1,393,Alive,006-100497,False
+958719,705670,Male,34.0,157,369,"Sepsis, pulmonary",185.0,-1517,23364,Alive,Med-Surg ICU,Step-Down Unit (SDU),1,admit,126.3,3878,Alive,006-103364,False
+958720,705670,Male,34.0,157,369,"Sepsis, unknown",185.0,-11645,13236,Alive,Med-Surg ICU,Floor,3,readmit,126.3,13236,Alive,006-103364,False
+960943,707332,Female,90.0,184,432,"CHF, congestive heart failure",154.9,-2558,2394,Expired,Med-Surg ICU,Floor,1,admit,52.8,1833,Alive,007-10035,True
+962227,708358,Female,49.0,180,427,"Cardiovascular medical, other",162.56,-4250,11639,Alive,Med-Surg ICU,Floor,1,admit,78.06,4309,Alive,007-10324,False
+963941,709735,Female,90.0,182,424,"CHF, congestive heart failure",154.9,-28,5202,Alive,Med-Surg ICU,Emergency Department,1,admit,69.5,1858,Alive,007-10353,True
+965856,711288,Female,84.0,181,425,"Hemorrhage/hematoma, intracranial",162.56,-11329,13311,Alive,Cardiac ICU,Emergency Department,1,admit,62.8,5805,Alive,007-10128,False
+969334,714079,Female,53.0,182,424,"Overdose, analgesic (aspirin, acetaminophen)",172.7,-108,15756,Alive,Med-Surg ICU,Emergency Department,1,admit,62.7,8216,Alive,007-10005,False
+970239,714802,Male,74.0,180,427,"Renal failure, acute",180.3,-186,7028,Alive,Med-Surg ICU,Emergency Department,1,admit,86.18,2946,Alive,007-10162,False
+970984,715399,Female,56.0,184,429,"Sepsis, GI",147.3,-63,14594,Alive,Cardiac ICU,Emergency Department,1,admit,39.2,8974,Alive,007-10111,False
+972876,716953,Female,60.0,183,431,,165.1,-2399,1442,Alive,CSICU,ICU to SDU,2,stepdown/other,55.5,1176,Alive,007-10019,False
+972933,716997,Female,58.0,184,432,"Endarterectomy, carotid",162.56,-746,2590,Alive,Med-Surg ICU,Recovery Room,1,admit,78.36,1398,Alive,007-10020,False
+973612,717555,Female,48.0,180,427,Diabetic ketoacidosis,162.6,-52,12905,Alive,Med-Surg ICU,Emergency Department,1,admit,72.6,2205,Alive,007-10324,False
+975257,718851,Female,70.0,180,427,"Chest pain, epigastric",170.18,-145,11210,Alive,Med-Surg ICU,Emergency Department,1,admit,87.54,1306,Alive,007-10026,False
+976505,719862,Female,52.0,183,426,"Hypertension, uncontrolled (for cerebrovascular accident-see Neurological System)",167.64,-88,4177,Alive,Neuro ICU,Emergency Department,1,admit,124.97,1613,Alive,007-10010,False
+976535,719885,Male,34.0,180,427,"Overdose, street drugs (opiates, cocaine, amphetamine)",177.8,-53,5049,Alive,Med-Surg ICU,Emergency Department,1,admit,110.68,1977,Alive,007-10178,False
+977218,720413,Female,89.0,182,424,"CHF, congestive heart failure",165.1,-6826,7810,Alive,Med-Surg ICU,,1,admit,58.0,4849,Alive,007-10096,False
+977927,720974,Male,68.0,181,425,"Sepsis, pulmonary",175.3,-48,11409,Alive,Cardiac ICU,Other ICU,2,transfer,60.0,11409,Alive,007-10145,False
+979241,722021,Male,77.0,184,432,"Bleeding, GI-location unknown",172.7,-124,29758,Alive,Med-Surg ICU,Emergency Department,1,admit,59.2,5537,Alive,007-10182,False
+994512,734002,Female,54.0,188,451,"CVA, cerebrovascular accident/stroke",177.8,-8,2298,Alive,Neuro ICU,Emergency Department,2,transfer,106.0,2225,Alive,008-1005,False
+1008970,745451,Male,49.0,188,434,"Coma/change in level of consciousness (for hepatic see GI, for diabetic see Endocrine, if related to cardiac arrest, see CV)",170.0,-466,6533,Alive,MICU,Emergency Department,2,transfer,144.7,3330,Alive,008-10123,False
+1014000,749397,Male,26.0,188,445,"Pneumonia, aspiration",166.7,-5354,6314,Alive,Med-Surg ICU,Step-Down Unit (SDU),1,admit,49.2,2309,Alive,008-10102,False
+1036408,767139,Male,27.0,188,445,Seizures (primary-no structural brain disease),166.7,-45,2717,Alive,Med-Surg ICU,Emergency Department,1,admit,39.0,1248,Alive,008-10102,False
+1048833,776892,Male,56.0,188,451,"CVA, cerebrovascular accident/stroke",182.9,-171,15514,Alive,Neuro ICU,Emergency Department,1,admit,135.8,1193,Alive,008-10026,False
+1056063,782678,Female,21.0,196,470,"Overdose, street drugs (opiates, cocaine, amphetamine)",160.0,-217,1720,Alive,Med-Surg ICU,Emergency Department,1,admit,49.5,1741,Alive,009-10017,False
+1058174,784568,Female,65.0,197,481,Diabetic ketoacidosis,152.4,-414,11455,Alive,MICU,Emergency Department,1,admit,52.5,6910,Alive,009-10052,False
+1061893,787908,Female,69.0,194,482,"Rhythm disturbance (atrial, supraventricular)",157.5,-175,8106,Alive,MICU,Emergency Department,1,admit,112.3,5090,Alive,009-10363,False
+1066202,791778,Female,81.0,194,482,"GI medical, other",157.4,-173,5588,Alive,MICU,Emergency Department,1,admit,68.4,5585,Alive,009-10275,False
+1067237,792722,Male,55.0,198,468,Heart transplant,180.4,-251404,11656,Alive,CTICU,Operating Room,1,admit,90.4,7391,Alive,009-10231,False
+1070390,795566,Female,74.0,198,468,"Hypertension, uncontrolled (for cerebrovascular accident-see Neurological System)",165.1,-396,6300,Alive,CTICU,Emergency Department,1,admit,81.8,2951,Alive,009-10289,False
+1070881,796003,Female,82.0,196,470,,165.1,-3550,8530,Alive,Med-Surg ICU,ICU to SDU,2,stepdown/other,,1438,Alive,009-10084,False
+1070882,796003,Female,82.0,196,470,Subarachnoid hemorrhage/intracranial aneurysm,165.1,-483,11597,Alive,Med-Surg ICU,Emergency Department,1,admit,68.2,3067,Alive,009-10084,False
+1083722,805910,Female,79.0,202,498,"Hemorrhage/hematoma, intracranial",,-314,462,Expired,Med-Surg ICU,Emergency Department,1,admit,53.9,336,Expired,010-10009,False
+1089400,810009,Male,78.0,204,497,"Pneumonia, bacterial",175.0,-111,9881,Alive,Med-Surg ICU,Emergency Department,1,admit,89.3,4096,Alive,010-10275,False
+1090033,810473,Male,79.0,199,491,"Aneurysm, dissecting aortic",183.0,-30,6414,Alive,Med-Surg ICU,Emergency Department,1,admit,102.5,6414,Alive,010-10025,False
+1090889,811088,Female,78.0,204,497,"Sepsis, cutaneous/soft tissue",162.5,-3056,2630,Alive,Med-Surg ICU,Other ICU,1,admit,90.9,2660,Alive,010-10008,False
+1096127,814919,Female,77.0,200,499,"Sepsis, pulmonary",162.0,0,11140,Alive,Med-Surg ICU,Emergency Department,1,admit,127.0,6982,Alive,010-10450,False
+1104609,820962,Female,74.0,201,486,"Sepsis, renal/UTI (including bladder)",162.6,-711,7601,Alive,Med-Surg ICU,Other ICU,1,admit,35.0,4429,Alive,010-14428,False
+1105833,821834,Female,77.0,202,498,"Sepsis, pulmonary",154.9,-5002,21464,Alive,Med-Surg ICU,Floor,1,admit,65.8,11064,Alive,010-10334,False
+1106162,822079,Male,76.0,204,497,Emphysema/bronchitis,165.0,-248,7126,Alive,Med-Surg ICU,Emergency Department,1,admit,66.0,4351,Alive,010-11088,False
+1108808,823968,Male,74.0,201,486,"Bleeding, lower GI",165.1,-30,7166,Alive,Med-Surg ICU,Emergency Department,1,admit,72.1,1322,Alive,010-13360,False
+1113267,827162,Male,79.0,199,494,Cholangitis,175.0,-90,5370,Alive,Med-Surg ICU,ICU,2,stepdown/other,95.0,5369,Alive,010-10084,False
+1116592,829600,Male,77.0,204,497,Emphysema/bronchitis,175.0,-50,9440,Alive,Med-Surg ICU,Emergency Department,1,admit,72.6,4591,Alive,010-11085,False
+1116712,829677,Female,76.0,201,486,Diabetic ketoacidosis,,-500,13920,Alive,Med-Surg ICU,Emergency Department,1,admit,111.6,8280,Alive,010-12761,False
+1118949,831306,Female,77.0,202,498,"Sepsis, renal/UTI (including bladder)",154.9,-736,16585,Alive,Med-Surg ICU,Step-Down Unit (SDU),1,admit,85.3,9180,Alive,010-10253,False
+1121034,832773,Female,78.0,202,498,"Arrest, respiratory (without cardiac arrest)",158.0,-112,26018,Alive,Med-Surg ICU,Emergency Department,1,admit,64.0,14558,Alive,010-10277,False
+1129073,838493,Female,78.0,204,497,"Pneumonia, bacterial",152.4,-205,15842,Alive,Med-Surg ICU,Emergency Department,1,admit,45.5,7117,Alive,010-10339,False
+1129386,838713,Female,77.0,204,497,"CHF, congestive heart failure",147.3,-86,4540,Alive,Med-Surg ICU,Emergency Department,1,admit,76.2,3074,Alive,010-11343,False
+1131143,839991,Female,78.0,206,489,Head/spinal trauma,147.3,-916,17789,Expired,Med-Surg ICU,Emergency Department,1,admit,45.4,15614,Alive,010-10317,False
+1143992,850290,Female,80.0,208,512,"Thrombus, arterial",,-1522,29982,Alive,CCU-CTICU,Floor,1,admit,90.0,4152,Alive,011-10005,False
+1161025,864625,Male,56.0,207,505,,203.2,-1718,5728,Alive,Med-Surg ICU,ICU to SDU,2,stepdown/other,78.5,5728,Alive,011-10256,False
+1161207,864782,Male,78.0,210,514,"CHF, congestive heart failure",177.8,-96,8444,Alive,Med-Surg ICU,Emergency Department,1,admit,70.3,6820,Alive,011-10456,False
+1162903,866216,Male,89.0,207,505,"CHF, congestive heart failure",170.1,-93,5043,Alive,Med-Surg ICU,Emergency Department,1,admit,74.8,1622,Alive,011-10136,False
+1171473,873405,Female,60.0,209,506,Herniorrhaphy,177.8,-23,1843,Alive,MICU,Operating Room,1,admit,117.02,1843,Alive,011-13921,False
+1182006,882212,Female,90.0,208,513,Hypoglycemia,154.9,-303,3792,Alive,MICU,Step-Down Unit (SDU),1,admit,77.1,2225,Alive,011-10045,True
+1184492,884323,Female,66.0,210,514,"Embolus, pulmonary",152.4,-369,11006,Alive,Med-Surg ICU,Floor,1,admit,110.9,6235,Alive,011-10631,False
+1185666,885311,Female,29.0,209,506,"Overdose, sedatives, hypnotics, antipsychotics, benzodiazepines",170.1,-42,2929,Alive,MICU,Emergency Department,1,admit,72.1,1992,Alive,011-1545,False
+1191583,890312,Female,77.0,208,508,"Sepsis, renal/UTI (including bladder)",162.3,-78,14495,Alive,Med-Surg ICU,Emergency Department,1,admit,75.6,2955,Alive,011-10068,False
+1211532,907098,Female,81.0,207,505,,165.1,-515,661,Alive,Med-Surg ICU,Step-Down Unit (SDU),1,stepdown/other,54.2,659,Alive,011-10034,False
+1212475,907888,Female,81.0,207,505,,162.5,-98,5409,Alive,Med-Surg ICU,Emergency Department,1,stepdown/other,56.0,5409,Alive,011-1063,False
+1226346,920235,Female,71.0,224,516,Emphysema/bronchitis,160.0,-203,6540,Alive,Med-Surg ICU,Emergency Department,1,admit,50.21,2196,Alive,012-10704,False
+1247212,939014,Male,34.0,215,538,Diabetic ketoacidosis,162.6,-211,7926,Alive,Med-Surg ICU,Emergency Department,1,admit,71.5,4046,Alive,012-10050,False
+1252348,943591,Female,71.0,220,543,Emphysema/bronchitis,170.2,-230,2276,Alive,Med-Surg ICU,Emergency Department,1,admit,53.4,2269,Alive,012-10819,False
+1253494,944615,Female,30.0,215,538,"Renal failure, acute",167.6,-175,11407,Alive,Med-Surg ICU,Emergency Department,1,admit,69.7,7777,Alive,012-11370,False
+1259416,949924,Male,79.0,220,543,"GI medical, other",170.2,-155,10636,Alive,Med-Surg ICU,Emergency Department,1,admit,72.7,4595,Alive,012-10064,False
+1263251,953369,Male,73.0,224,516,"CHF, congestive heart failure",180.3,-167,3647,Alive,Med-Surg ICU,Emergency Department,1,admit,78.9,2587,Alive,012-10898,False
+1264637,954609,Female,30.0,215,538,Cellulitis and localized soft tissue infections,167.6,-1,17214,Alive,Med-Surg ICU,Direct Admit,1,admit,49.6,1116,Alive,012-11370,False
+1271379,960666,Male,72.0,224,516,"CHF, congestive heart failure",180.3,-739,8006,Alive,Med-Surg ICU,Emergency Department,1,admit,87.6,1547,Alive,012-10898,False
+1282634,970880,Female,30.0,215,538,Acid-base/electrolyte disturbance,167.6,-496,2788,Alive,Med-Surg ICU,Emergency Department,1,admit,50.0,1140,Alive,012-11370,False
+1290999,978339,Female,31.0,220,543,"Pneumonia, viral",154.9,-253,6416,Alive,Med-Surg ICU,Emergency Department,1,admit,61.23,3761,Alive,012-10972,False
+1293742,980809,Female,59.0,215,538,"Respiratory - medical, other",162.6,-169,38307,Alive,Med-Surg ICU,Emergency Department,1,admit,75.8,15711,Alive,012-11197,False
+1294380,981379,Male,66.0,224,516,Acid-base/electrolyte disturbance,182.9,-819,1476,Alive,Med-Surg ICU,Floor,1,admit,79.4,1476,Alive,012-1066,False
+1295372,982272,Female,46.0,224,516,"Sepsis, other",157.5,-981,5007,Alive,Med-Surg ICU,Step-Down Unit (SDU),1,admit,58.4,2068,Alive,012-11003,False
+1298149,984755,Male,73.0,220,547,"Hemorrhage/hematoma, intracranial",180.3,-755,1088,Alive,Med-Surg ICU,Other ICU,2,transfer,97.6,1088,Alive,012-11291,False
+1307826,993424,Female,90.0,217,523,"Pneumonia, bacterial",152.4,-397,21012,Alive,Med-Surg ICU,Emergency Department,1,admit,37.3,3585,Alive,012-10575,True
+1311473,996698,Female,75.0,224,516,"CVA, cerebrovascular accident/stroke",162.6,-284,3020,Alive,Med-Surg ICU,Emergency Department,1,admit,79.9,3020,Alive,012-10424,False
+1332638,1013984,Female,74.0,227,561,"Sepsis, renal/UTI (including bladder)",156.2,-410,4137,Alive,Med-Surg ICU,Emergency Department,1,admit,85.4,1124,Alive,013-10174,False
+1335511,1016307,Male,84.0,226,556,Encephalopathies (excluding hepatic),167.6,-426,11101,Alive,Med-Surg ICU,Emergency Department,1,admit,63.0,5304,Alive,013-10232,False
+1352773,1030106,Male,82.0,227,549,Aortic valve replacement (isolated),172.7,-433,8920,Alive,CTICU,Direct Admit,1,admit,70.6,6052,Alive,013-10116,False
+1359171,1035187,Female,83.0,226,550,"Hemorrhage/hematoma, intracranial",160.0,-420,7887,,Neuro ICU,Emergency Department,1,admit,70.4,742,Alive,013-10228,False
+1359918,1035770,Male,83.0,227,561,"Pneumonia, aspiration",185.4,-325,12918,Alive,Med-Surg ICU,Emergency Department,1,admit,79.3,5582,Alive,013-10053,False
+1439835,1101594,Male,54.0,243,601,"Sepsis, pulmonary",163.0,-311,8016,Alive,MICU,Emergency Department,1,admit,47.1,6289,Alive,015-100003,False
+1448756,1109005,Male,50.0,243,594,Head/multiple trauma,178.0,-426,3024,Alive,Neuro ICU,Emergency Department,1,admit,100.0,3024,Alive,015-100080,False
+1455088,1114283,Female,60.0,245,597,"Overdose, sedatives, hypnotics, antipsychotics, benzodiazepines",157.0,-5972,4259,Alive,Med-Surg ICU,Floor,1,admit,69.7,2648,Alive,015-100167,False
+1457319,1116140,Female,73.0,245,597,MI admitted > 24 hrs after onset of ischemia,165.0,-341,7800,Alive,Med-Surg ICU,Emergency Department,1,admit,70.9,2022,Alive,015-11082,False
+1483029,1137757,Male,56.0,245,597,"Arrest, respiratory (without cardiac arrest)",170.0,-186,6179,Alive,Med-Surg ICU,Emergency Department,1,admit,119.8,3581,Alive,015-11203,False
+1488334,1142172,Male,30.0,245,597,Diabetic ketoacidosis,175.0,-401,2522,Alive,Med-Surg ICU,Emergency Department,1,admit,66.2,1175,Alive,015-10078,False
+1492182,1145419,Female,77.0,243,607,"Chest pain, unknown origin",150.0,-329,2168,Alive,Cardiac ICU,Emergency Department,1,stepdown/other,60.2,2168,Alive,015-100153,False
+1497157,1149579,Female,29.0,246,602,Cesarean section,157.0,-277,6075,Alive,Med-Surg ICU,Recovery Room,1,admit,79.5,2774,Alive,015-10949,False
+1506131,1157109,Female,26.0,243,601,"Hypertension, uncontrolled (for cerebrovascular accident-see Neurological System)",168.0,-406,2580,Alive,MICU,Emergency Department,1,admit,49.7,1276,Alive,015-100025,False
+1532382,1179120,Male,62.0,245,597,"Sepsis, pulmonary",168.0,-271,14258,Alive,Med-Surg ICU,Emergency Department,1,admit,66.0,12748,Alive,015-11508,False
+1536635,1182653,Female,26.0,243,601,"CHF, congestive heart failure",168.0,-701,2883,Alive,MICU,Emergency Department,1,admit,48.8,681,Alive,015-100025,False
+1550501,1194252,Female,36.0,244,608,Diabetic ketoacidosis,168.0,-495,1948,Alive,Med-Surg ICU,Emergency Department,1,admit,78.4,1948,Alive,015-10173,False
+1553789,1197050,Male,51.0,248,616,"Hypertension, uncontrolled (for cerebrovascular accident-see Neurological System)",175.3,-396,14127,Alive,Neuro ICU,Emergency Department,1,admit,81.6,4029,Alive,016-10131,False
+1553915,1197167,Female,36.0,249,620,Diabetic ketoacidosis,154.9,-426,2893,Alive,Med-Surg ICU,Emergency Department,1,admit,58.96,1572,Alive,016-10584,False
+1557515,1200499,Male,73.0,251,626,"Cholecystectomy/cholangitis, surgery for (gallbladder removal)",162.6,-2992,5799,Alive,Cardiac ICU,Recovery Room,1,admit,57.66,1241,Alive,016-10318,False
+1559041,1201912,Male,82.0,248,619,"Cardiovascular medical, other",172.7,-152,5541,Alive,CCU-CTICU,Emergency Department,1,admit,74.39,1193,Alive,016-10167,False
+1580706,1222004,Female,57.0,249,620,"Sepsis, renal/UTI (including bladder)",165.1,-208,4187,Alive,Med-Surg ICU,Emergency Department,1,admit,158.75,1337,Alive,016-10496,False
+1582555,1223736,Female,76.0,252,623,"Hematoma-epidural, surgery for",165.1,-1958,13405,Alive,Neuro ICU,Recovery Room,1,admit,55.79,9189,Alive,016-1001,False
+1584003,1225084,Female,22.0,253,613,"CVA, cerebrovascular accident/stroke",175.3,-253,5433,Alive,Med-Surg ICU,Emergency Department,1,admit,80.3,1928,Alive,016-10687,False
+1588177,1228955,Female,90.0,251,626,Hypoglycemia,162.6,-161,3101,Alive,Cardiac ICU,Emergency Department,1,admit,53.07,1034,Alive,016-10031,True
+1592666,1233131,Male,87.0,253,613,"Vascular surgery, other",180.3,-554,2600,Alive,Med-Surg ICU,Operating Room,1,admit,98.06,1583,Alive,016-10270,False
+1600230,1239822,Male,45.0,254,636,"Hemorrhage/hematoma, intracranial",180.3,-85,2266,Alive,SICU,Emergency Department,1,admit,55.7,2266,Alive,017-100379,False
+1605185,1244167,Male,47.0,258,669,Drug withdrawal,168.0,-140,6256,Alive,Med-Surg ICU,Emergency Department,1,admit,108.7,3965,Alive,017-101337,False
+1605725,1244650,Female,72.0,256,647,"Renal failure, acute",152.4,-106,13050,Alive,Med-Surg ICU,Emergency Department,1,admit,72.9,3168,Alive,017-101737,False
+1608445,1246993,Male,73.0,264,657,"Coma/change in level of consciousness (for hepatic see GI, for diabetic see Endocrine, if related to cardiac arrest, see CV)",167.0,-46,3998,Alive,CCU-CTICU,Emergency Department,1,admit,81.3,3998,Alive,017-10002,False
+1620810,1257863,Female,40.0,259,632,"Overdose, sedatives, hypnotics, antipsychotics, benzodiazepines",154.0,-130,1665,Alive,Cardiac ICU,Emergency Department,1,admit,92.2,771,Alive,017-100894,False
+1626712,1263063,Female,41.0,267,642,"Chest pain, unknown origin",163.0,-378,1945,Alive,Med-Surg ICU,Emergency Department,1,admit,74.8,1945,Alive,017-100989,False
+1629316,1265371,Male,85.0,258,669,Diabetic ketoacidosis,170.0,-152,11353,Alive,Med-Surg ICU,Emergency Department,1,admit,60.5,4120,Alive,017-101383,False
+1630908,1266769,Male,52.0,267,642,"Chest pain, unknown origin",,-77,1445,Alive,Med-Surg ICU,Emergency Department,1,admit,183.6,1445,Alive,017-104135,False
+1633333,1268883,Male,68.0,267,642,"Chest pain, unknown origin",175.0,-28,932,Alive,Med-Surg ICU,Emergency Department,1,admit,92.0,932,Alive,017-104361,False
+1651765,1285020,Male,75.0,263,641,Acid-base/electrolyte disturbance,180.0,-70,2310,Alive,Med-Surg ICU,Emergency Department,1,admit,86.3,2310,Alive,017-106419,False
+1652064,1285281,Male,87.0,264,646,"Hematoma, subdural",177.8,-265,5654,Alive,Neuro ICU,Emergency Department,1,admit,67.1,2768,Alive,017-100192,False
+1653043,1286130,Male,54.0,258,669,"Embolus, pulmonary",163.0,-82,6975,Alive,Med-Surg ICU,Emergency Department,1,admit,118.7,6975,Alive,017-100472,False
+1660684,1292816,Male,90.0,256,647,"Sepsis, renal/UTI (including bladder)",154.9,-101,5555,Alive,Med-Surg ICU,Emergency Department,1,admit,65.4,5555,Alive,017-100920,True
+1671497,1302306,Male,35.0,256,647,"Overdose, other toxin, poison or drug",172.7,-205,1556,Alive,Med-Surg ICU,Emergency Department,1,admit,78.8,1556,Alive,017-100090,False
+1672915,1303546,Male,72.0,262,666,"Sepsis, unknown",173.0,-26,13499,Alive,Med-Surg ICU,Emergency Department,1,admit,108.8,7250,Alive,017-104963,False
+1673638,1304177,Male,72.0,264,653,Diabetic ketoacidosis,175.0,-61,28975,Alive,Med-Surg ICU,Emergency Department,1,admit,81.0,5716,Alive,017-10002,False
+1680400,1310137,Male,54.0,256,647,"Angina, stable (asymp or stable pattern of symptoms w/meds)",170.0,-1250,4143,Alive,Med-Surg ICU,Floor,1,admit,101.0,2691,Alive,017-100160,False
+1687519,1316372,Female,62.0,263,641,"Overdose, sedatives, hypnotics, antipsychotics, benzodiazepines",157.0,-3,770,Alive,Med-Surg ICU,Emergency Department,1,admit,48.6,751,Alive,017-14919,False
+1702184,1329182,Male,48.0,259,632,"Pneumonia, aspiration",,-117,29414,Alive,Cardiac ICU,Emergency Department,1,admit,57.4,11979,Alive,017-100363,False
+1703287,1330162,Female,64.0,266,656,"Endarterectomy, carotid",170.0,-434,1393,Alive,Med-Surg ICU,Emergency Department,1,admit,,1393,Alive,017-103670,False
+1708886,1335094,Male,34.0,264,646,"Neurologic medical, other",190.0,-23,8136,Alive,Neuro ICU,Emergency Department,1,admit,110.2,1352,Alive,017-100282,False
+1709755,1335846,Male,21.0,263,641,Peritonitis,,-11,2145,Alive,Med-Surg ICU,Emergency Department,1,admit,,730,Alive,017-101446,False
+1713320,1338966,Male,65.0,267,642,"CHF, congestive heart failure",180.0,-25,4258,Alive,Med-Surg ICU,Direct Admit,1,admit,157.4,4258,Alive,017-103572,False
+1714511,1339991,Male,56.0,264,653,"Sepsis, unknown",178.0,-5,2111,Alive,Med-Surg ICU,Direct Admit,1,admit,102.8,1135,Alive,017-100264,False
+1718492,1343449,Female,38.0,269,683,Anemia,170.2,-688,6739,Alive,Med-Surg ICU,Floor,1,admit,58.5,899,Alive,018-10065,False
+1721605,1346170,Female,75.0,269,683,"CHF, congestive heart failure",170.2,-156,1763,Alive,Med-Surg ICU,Emergency Department,1,admit,56.7,1750,Alive,018-10011,False
+1731654,1354900,Male,80.0,282,684,"Hip replacement, total (non-traumatic)",170.2,-1690,11074,Alive,Cardiac ICU,Operating Room,1,admit,98.7,1570,Alive,018-101256,False
+1732031,1355235,Female,86.0,280,685,"CHF, congestive heart failure",160.0,-2984,8045,Alive,Med-Surg ICU,Floor,1,admit,63.5,4054,Alive,018-102926,False
+1734992,1357820,Male,55.0,283,678,"Sepsis, pulmonary",162.6,-266,4818,Alive,MICU,Emergency Department,1,admit,57.3,492,Alive,018-100404,False
+1739131,1361460,Male,31.0,272,675,Abdomen/extremity trauma,187.9,-118,5124,Alive,SICU,Emergency Department,1,admit,159.2,3575,Alive,018-100868,False
+1743307,1365129,Male,90.0,281,711,Emphysema/bronchitis,172.7,-4814,4493,Expired,CCU-CTICU,Floor,1,admit,66.1,2550,Alive,018-100790,True
+1744853,1366468,Male,67.0,282,684,"Bleeding, lower GI",180.3,-82,8741,Alive,Cardiac ICU,Emergency Department,1,stepdown/other,99.5,6647,Alive,018-100539,False
+1751224,1372059,Male,83.0,271,709,"Sepsis, pulmonary",188.0,-134,4178,Expired,Med-Surg ICU,Emergency Department,1,admit,66.0,4060,Expired,018-100455,False
+1757145,1377220,Male,22.0,281,679,Head only trauma,187.9,-95,3612,Alive,Neuro ICU,Direct Admit,1,admit,76.8,1920,Alive,018-100661,False
+1758977,1378804,Female,69.0,272,675,Anemia,167.6,-367,6840,Alive,SICU,Emergency Department,1,admit,68.7,3038,Alive,018-10003,False
+1788623,1404828,Male,60.0,268,707,"Sepsis, GI",170.2,-361,15176,Alive,Med-Surg ICU,Emergency Department,1,admit,81.5,3940,Alive,018-102563,False
+1794908,1410338,Male,69.0,280,685,"Angina, unstable (angina interferes w/quality of life or meds are tolerated poorly)",160.0,-5722,4775,Alive,Med-Surg ICU,Floor,1,admit,72.0,4775,Alive,018-102560,False
+1795109,1410514,Male,53.0,271,709,Drug withdrawal,177.8,-1559,3101,Alive,Med-Surg ICU,Floor,1,admit,91.1,3035,Alive,018-100461,False
+1795131,1410532,Male,74.0,272,675,Nephrectomy (other reasons),177.8,-348,5396,Alive,SICU,Operating Room,1,admit,75.7,1708,Alive,018-100806,False
+1806949,1420854,Male,52.0,277,708,"Sepsis, renal/UTI (including bladder)",175.3,-707,10306,Alive,Med-Surg ICU,Emergency Department,1,admit,95.0,4627,Alive,018-100739,False
+1807156,1421045,Male,85.0,272,700,Rhythm disturbance (conduction defect),165.1,-11104,2816,Expired,MICU,Floor,2,readmit,88.5,2816,Expired,018-100992,False
+1809093,1422744,Male,69.0,275,705,"CVA, cerebrovascular accident/stroke",172.7,-113,15750,Alive,Med-Surg ICU,Emergency Department,1,admit,78.3,3955,Alive,018-100815,False
+1812280,1425539,Male,85.0,279,696,"Rhythm disturbance (atrial, supraventricular)",177.8,-158,4042,Alive,Med-Surg ICU,Emergency Department,1,admit,71.9,3898,Alive,018-101577,False
+1817190,1429849,Male,67.0,269,683,"Bleeding, lower GI",182.9,-275,7050,Alive,Med-Surg ICU,Emergency Department,1,admit,78.0,3075,Alive,018-101400,False
+1817626,1430239,Male,68.0,283,678,Rhythm disturbance (conduction defect),188.0,-3026,1339,Alive,MICU,Floor,3,readmit,98.2,1324,Alive,018-100413,False
+1818922,1431363,Male,74.0,268,707,"Renal failure, acute",167.6,-334,5381,Alive,Med-Surg ICU,Emergency Department,1,admit,68.0,1282,Alive,018-103371,False
+1820234,1432506,Female,52.0,272,700,"Angina, unstable (angina interferes w/quality of life or meds are tolerated poorly)",157.5,-119,4168,Alive,MICU,Emergency Department,1,admit,77.3,4105,Alive,018-10112,False
+1820689,1432903,Female,72.0,283,678,"Sepsis, renal/UTI (including bladder)",165.1,-19107,23888,Alive,MICU,Floor,1,admit,103.9,3895,Alive,018-10043,False
+1823727,1435551,Male,61.0,271,709,Renal bleeding,170.2,-1382,9053,Alive,Med-Surg ICU,Floor,1,admit,80.8,1917,Alive,018-100916,False
+1823939,1435738,Male,53.0,271,709,Drug withdrawal,172.7,-1895,8130,Alive,Med-Surg ICU,Emergency Department,1,admit,86.9,5191,Alive,018-100461,False
+1827129,1438539,Male,60.0,281,711,Thoracotomy for lung cancer,170.1,-297,16214,Alive,CCU-CTICU,Operating Room,1,admit,86.1,8705,Alive,018-101008,False
+1831437,1442304,Male,71.0,280,685,"Graft, femoral-popliteal bypass",170.2,-442,5743,Alive,Med-Surg ICU,Operating Room,1,admit,81.6,1763,Alive,018-101363,False
+1835858,1446180,Male,67.0,282,684,"Bleeding, lower GI",180.3,-286,11155,Alive,Cardiac ICU,Emergency Department,1,admit,100.0,5110,Alive,018-100539,False
+1845109,1454253,Female,74.0,277,708,Renal infection/abscess,162.6,-343,16334,Alive,Med-Surg ICU,Emergency Department,1,admit,54.0,2030,Alive,018-100133,False
+1846269,1455264,Male,85.0,277,694,"Coma/change in level of consciousness (for hepatic see GI, for diabetic see Endocrine, if related to cardiac arrest, see CV)",157.5,-873,7373,Alive,Med-Surg ICU,Floor,1,admit,68.0,1960,Alive,018-100316,False
+1855918,1463657,Male,68.0,269,683,"Sepsis, GI",175.3,-261,7479,Alive,Med-Surg ICU,Emergency Department,1,admit,79.4,1730,Alive,018-100666,False
+1979528,1571337,Male,53.0,300,809,Rhythm disturbance (ventricular),175.3,-147,5153,Alive,CSICU,Emergency Department,1,admit,106.8,2307,Alive,021-100276,False
+2015123,1598946,Male,37.0,307,766,"Spinal cord surgery, other",182.9,-828,15816,Alive,Med-Surg ICU,Operating Room,2,transfer,83.9,4333,Alive,021-101038,False
+2056364,1630960,Male,71.0,300,829,"Bleeding, upper GI",175.3,-233,10044,Alive,Med-Surg ICU,Emergency Department,2,transfer,60.0,1906,Alive,021-100019,False
+2078216,1648052,Male,61.0,301,798,"CABG alone, coronary artery bypass grafting",194.0,-302,5883,Alive,Med-Surg ICU,Operating Room,1,admit,132.0,5619,Alive,021-101516,False
+2081387,1650447,Male,54.0,318,794,Cardiac arrest (with or without respiratory arrest; for respiratory arrest see Respiratory System),183.0,-119,13196,Alive,CTICU,Direct Admit,1,admit,97.6,7051,Alive,021-101444,False
+2085133,1653356,Male,56.0,310,836,Emphysema/bronchitis,170.2,-11880,10606,Alive,Med-Surg ICU,Floor,3,readmit,56.2,7564,Alive,021-100823,False
+2085134,1653356,Male,56.0,310,836,"Obstruction-airway (i.e., acute epiglottitis, post-extubation edema, foreign body, etc)",170.2,-19444,3042,Alive,Med-Surg ICU,ICU to SDU,4,stepdown/other,56.2,3042,Alive,021-100823,False
+2119141,1679751,Male,40.0,312,814,"Bleeding, upper GI",182.9,-806,6656,Alive,Med-Surg ICU,Emergency Department,1,admit,94.1,633,Alive,021-100987,False
+2125600,1684801,Male,74.0,300,809,"CABG alone, coronary artery bypass grafting",172.7,-409,6921,Alive,CSICU,Operating Room,1,admit,99.8,1831,Alive,021-100011,False
+2133970,1691289,Male,79.0,303,830,"Sepsis, GI",167.6,-455,13547,Alive,Med-Surg ICU,Emergency Department,1,admit,79.4,9439,Alive,021-102164,False
+2141699,1697289,Male,67.0,318,794,Emphysema/bronchitis,182.9,0,4817,Alive,CTICU,Acute Care/Floor,1,admit,122.3,1876,Alive,021-100245,False
+2164616,1715037,Male,74.0,300,809,Embolectomy (with general anesthesia),177.8,-375,5240,Alive,CSICU,PACU,1,admit,88.5,2829,Alive,021-100086,False
+2167151,1717005,Male,71.0,307,766,Fusion-spinal/Harrington rods,160.0,0,15949,Alive,Med-Surg ICU,Recovery Room,1,admit,59.8,1415,Alive,021-100456,False
+2167319,1717136,Male,70.0,310,836,Pancreatitis,182.9,-13714,9902,Alive,Med-Surg ICU,ICU,5,stepdown/other,77.2,4573,Alive,021-102422,False
+2175636,1723571,Male,76.0,301,798,Thoracotomy for lung cancer,183.0,-508,7081,Alive,Med-Surg ICU,PACU,1,admit,90.4,889,Alive,021-101065,False
+2188696,1733701,Male,18.0,303,830,Cellulitis and localized soft tissue infections,185.4,-30,13812,Alive,Med-Surg ICU,Direct Admit,1,admit,88.6,906,Alive,021-105606,False
+2192095,1736368,Male,69.0,300,809,"Pneumonia, aspiration",185.4,-532,12998,Alive,CSICU,Acute Care/Floor,3,transfer,90.7,10281,Alive,021-100004,False
+2193648,1737610,Male,83.0,310,836,"Pneumonia, bacterial",167.6,-8,14701,Alive,Med-Surg ICU,ICU,3,stepdown/other,47.6,1415,Alive,021-101051,False
+2202736,1744726,Male,73.0,310,836,"Endarterectomy, carotid",167.6,-147,1307,Alive,Med-Surg ICU,Direct Admit,1,stepdown/other,83.5,1307,Alive,021-102513,False
+2220764,1758666,Male,62.0,310,836,Alcohol withdrawal,188.0,-579,4101,Alive,Med-Surg ICU,ICU,3,stepdown/other,99.8,2489,Alive,021-10111,False
+2245791,1778174,Male,53.0,300,809,"CABG alone, coronary artery bypass grafting",175.3,-14389,18501,Alive,CSICU,Operating Room,2,admit,103.5,2567,Alive,021-100276,False
+2251457,1782556,Male,40.0,312,814,"Bleeding, upper GI",182.9,-32,5344,Alive,Med-Surg ICU,Emergency Department,1,admit,102.9,2479,Alive,021-100987,False
+2258562,1788014,Male,43.0,307,766,"Encephalopathy, hepatic",182.9,-26,4766,Expired,Med-Surg ICU,Direct Admit,1,admit,181.0,4575,Expired,021-10057,False
+2264884,1792870,Male,70.0,307,775,Head/chest trauma,177.8,-226,5529,Alive,Med-Surg ICU,Emergency Department,1,admit,77.1,2173,Alive,021-100552,False
+2266898,1794449,Male,69.0,303,830,"Graft, all other bypass (except renal)",170.2,-636,5616,Alive,Med-Surg ICU,PACU,1,admit,119.0,1349,Alive,021-113087,False
+2310584,1829529,Female,68.0,337,888,"Bleeding, lower GI",167.6,-23,4184,Alive,Med-Surg ICU,Emergency Department,1,admit,78.9,2703,Alive,022-102676,False
+2316703,1834582,Female,88.0,337,888,"CHF, congestive heart failure",165.1,-8,10399,Alive,Med-Surg ICU,Emergency Department,1,admit,81.9,2041,Alive,022-102953,False
+2325386,1841829,Female,60.0,336,869,"CHF, congestive heart failure",157.5,-670,3170,Alive,Med-Surg ICU,Acute Care/Floor,1,admit,120.7,3170,Alive,022-102389,False
+2332985,1848167,Female,79.0,337,888,"Embolus, pulmonary",157.5,-12,19898,Alive,Med-Surg ICU,Emergency Department,1,admit,63.5,6676,Alive,022-10193,False
+2340803,1854744,Female,68.0,337,888,"Sepsis, pulmonary",160.0,-5,8417,Expired,Med-Surg ICU,Emergency Department,1,admit,49.9,8327,Expired,022-100950,False
+2349210,1861760,Male,53.0,345,876,"Bleeding, lower GI",152.4,-44754,4416,Alive,Med-Surg ICU,Acute Care/Floor,2,transfer,58.5,2837,Alive,022-101041,False
+2396286,1901056,Female,74.0,338,841,Rhythm disturbance (conduction defect),160.0,-4945,8573,Alive,SICU,ICU,4,transfer,95.3,3342,Alive,022-100453,False
+2399222,1903487,Female,82.0,331,895,Extremity/multiple trauma,162.6,-618,3725,Alive,Med-Surg ICU,Acute Care/Floor,2,transfer,88.5,963,Alive,022-100917,False
+2418055,1919227,Female,75.0,338,855,Seizures (primary-no structural brain disease),172.7,-4,6992,Alive,CCU-CTICU,Direct Admit,1,admit,101.6,5971,Alive,022-100920,False
+2441710,1938908,Female,55.0,336,869,Thoracotomy for lung cancer,157.5,-299,5833,Alive,Med-Surg ICU,Operating Room,1,admit,60.3,1949,Alive,022-102633,False
+2466952,1959910,Female,43.0,342,874,"Chest pain, unknown origin",165.1,-220,908,Alive,Med-Surg ICU,Emergency Department,1,admit,83.3,908,Alive,022-106826,False
+2475260,1966785,Male,27.0,338,855,Drug withdrawal,185.4,-568,5128,Alive,CCU-CTICU,Emergency Department,1,admit,136.1,3892,Alive,022-100069,False
+2482439,1972811,Female,70.0,338,840,"Pneumonia, bacterial",160.0,-294,11363,Alive,MICU,Emergency Department,2,transfer,63.5,2794,Alive,022-101145,False
+2488182,1977555,Female,79.0,336,869,"Rhythm disturbance (atrial, supraventricular)",167.6,-153,4040,Alive,Med-Surg ICU,Emergency Department,2,transfer,72.6,4040,Alive,022-103049,False
+2501548,1988767,Female,64.0,345,876,"CABG alone, coronary artery bypass grafting",160.0,-2018,5652,Alive,Med-Surg ICU,Operating Room,1,admit,103.3,1434,Alive,022-100112,False
+2525696,2008958,Female,64.0,336,869,"Sepsis, renal/UTI (including bladder)",157.5,-2,26901,Alive,Med-Surg ICU,Direct Admit,1,admit,111.2,12220,Alive,022-102296,False
+2527253,2010256,Female,80.0,337,888,"CABG alone, coronary artery bypass grafting",157.5,-3198,8230,Alive,Med-Surg ICU,Operating Room,1,admit,65.5,916,Alive,022-100201,False
+2552038,2031426,Female,73.0,350,904,"Sepsis, pulmonary",165.1,-23,25127,Expired,Med-Surg ICU,Emergency Department,1,admit,62.0,25174,Alive,024-1253,False
+2552806,2032169,Female,54.0,350,904,"Sepsis, GI",157.4,-13,10008,Alive,Med-Surg ICU,Other ICU,1,admit,76.3,3835,Alive,024-11095,False
+2555067,2034352,Female,56.0,350,904,"Renal failure, acute",167.0,-9704,51993,Alive,Med-Surg ICU,Floor,1,admit,82.0,3931,Alive,024-10967,False
+2559678,2038797,Male,84.0,350,904,Vena cava filter insertion,177.8,-462,1435,Alive,Med-Surg ICU,Operating Room,1,admit,78.0,1412,Alive,024-10990,False
+2566203,2045075,Female,66.0,350,904,"Hemorrhage/hematoma, intracranial",147.0,-138,8410,Expired,Med-Surg ICU,Emergency Department,1,admit,62.0,2888,Alive,024-12575,False
+2568975,2047761,Female,68.0,350,904,Head/extremity trauma,,-162,2748,Alive,Med-Surg ICU,Emergency Department,1,admit,,2748,Alive,024-10293,False
+2569838,2048597,Male,80.0,352,905,,172.7,-403,1531,Alive,Med-Surg ICU,Operating Room,1,admit,83.91,1531,Alive,024-11610,False
+2574532,2053023,Male,57.0,365,921,Adrenalectomy,188.0,-128,8525,Alive,Med-Surg ICU,Operating Room,1,admit,155.1,5370,Alive,025-10194,False
+2575089,2053525,Male,28.0,358,925,"Hypertension, uncontrolled (for cerebrovascular accident-see Neurological System)",190.5,-234,5797,Alive,Med-Surg ICU,Emergency Department,1,admit,116.1,1765,Alive,025-10948,False
+2577120,2055386,Female,74.0,363,922,Anaphylaxis,154.9,-113,1778,Alive,Med-Surg ICU,Emergency Department,1,admit,63.0,541,Alive,025-20033,False
+2581351,2059258,Female,53.0,364,926,"Obstruction-airway (i.e., acute epiglottitis, post-extubation edema, foreign body, etc)",,-280,4330,Alive,Med-Surg ICU,Emergency Department,1,admit,68.2,1350,Alive,025-13295,False
+2586449,2063941,Female,75.0,353,908,"Sepsis, renal/UTI (including bladder)",152.4,-236,9750,Alive,Med-Surg ICU,Floor,1,admit,75.5,2360,Alive,025-10670,False
+2595334,2072111,Male,80.0,365,927,"Hypertension, uncontrolled (for cerebrovascular accident-see Neurological System)",173.0,-161,14626,Alive,Cardiac ICU,Emergency Department,1,admit,92.8,7475,Alive,025-10428,False
+2597116,2073757,Female,67.0,365,927,Ablation or mapping of cardiac conduction pathway,165.1,-128,3972,Alive,Cardiac ICU,Operating Room,1,admit,52.1,957,Alive,025-10567,False
+2597776,2074369,Male,84.0,353,908,"Sepsis, renal/UTI (including bladder)",165.1,-235,28637,,Med-Surg ICU,Emergency Department,1,admit,63.8,1241,Alive,025-10060,False
+2601684,2077975,Male,67.0,357,918,"CHF, congestive heart failure",175.26,-123,4967,Alive,Med-Surg ICU,Emergency Department,1,admit,117.93,3397,Alive,025-10400,False
+2603291,2079458,Male,79.0,360,907,MI admitted > 24 hrs after onset of ischemia,178.0,-654,1548,Alive,Med-Surg ICU,Emergency Department,1,admit,103.8,1548,Alive,025-10391,False
+2607173,2083067,Male,52.0,363,922,"Arrest, respiratory (without cardiac arrest)",173.0,-2346,1532,Expired,Med-Surg ICU,Floor,1,admit,91.9,1532,Expired,025-16933,False
+2607275,2083163,Female,75.0,353,908,"Sepsis, renal/UTI (including bladder)",152.4,-219,8799,Alive,Med-Surg ICU,Emergency Department,1,admit,63.3,2679,Alive,025-10670,False
+2611237,2086833,Male,75.0,356,909,GI obstruction,180.0,-174,6151,Alive,Med-Surg ICU,Emergency Department,1,admit,91.6,2056,Alive,025-14130,False
+2614028,2089407,Female,54.0,355,917,"Sepsis, cutaneous/soft tissue",155.0,-258,815,,Med-Surg ICU,Emergency Department,1,admit,102.2,795,Alive,025-10663,False
+2621338,2096135,Female,58.0,365,921,Encephalitis,175.0,-105,1584,Alive,Med-Surg ICU,Direct Admit,1,admit,101.6,1584,Alive,025-10698,False
+2622629,2097321,Male,89.0,364,926,"Renal failure, acute",172.7,-57,21700,Alive,Med-Surg ICU,Emergency Department,1,admit,89.6,2501,Alive,025-11557,False
+2628523,2102788,Male,45.0,365,927,Cardiac arrest (with or without respiratory arrest; for respiratory arrest see Respiratory System),185.0,-1,6609,Alive,Cardiac ICU,Direct Admit,1,admit,158.1,835,Alive,025-10057,False
+2630349,2104472,Male,90.0,356,909,"Sepsis, pulmonary",168.0,-115,9283,Alive,Med-Surg ICU,Emergency Department,1,admit,92.8,3658,Alive,025-10051,True
+2634628,2108454,Female,89.0,363,922,"Coma/change in level of consciousness (for hepatic see GI, for diabetic see Endocrine, if related to cardiac arrest, see CV)",,-13479,1731,Alive,Med-Surg ICU,Floor,1,admit,52.6,1731,Alive,025-20363,False
+2635556,2109297,Male,84.0,356,909,Gastrostomy,170.0,-26926,18606,Alive,Med-Surg ICU,Operating Room,2,readmit,94.8,18548,Expired,025-20144,False
+2635557,2109297,Male,84.0,356,909,"Pneumonia, aspiration",170.0,-16935,28597,Alive,Med-Surg ICU,Floor,1,admit,93.6,5765,Alive,025-20144,False
+2642496,2115669,Male,67.0,360,907,"Endarterectomy, carotid",175.0,-353,1370,Alive,Med-Surg ICU,Operating Room,1,admit,74.0,1370,Alive,025-12047,False
+2644765,2117753,Female,55.0,358,925,Diabetic ketoacidosis,160.0,-119,2021,Alive,Med-Surg ICU,Emergency Department,1,admit,84.8,744,Alive,025-11218,False
+2645295,2118245,Male,53.0,363,922,"Rhythm disturbance (atrial, supraventricular)",180.3,-98,2584,Alive,Med-Surg ICU,Emergency Department,1,admit,81.6,2584,Alive,025-12583,False
+2645565,2118492,Male,76.0,363,922,"CHF, congestive heart failure",175.0,-152,3200,Alive,Med-Surg ICU,Emergency Department,1,admit,98.3,1447,Alive,025-10067,False
+2669317,2139273,Male,66.0,390,966,"CHF, congestive heart failure",175.3,-508,22670,Alive,Med-Surg ICU,Emergency Department,1,admit,86.18,9776,Alive,027-102681,False
+2670190,2140084,Female,84.0,404,980,"CHF, congestive heart failure",162.6,-5373,6742,Alive,Med-Surg ICU,Floor,2,readmit,106.0,6742,Alive,027-106613,False
+2682904,2151831,Male,77.0,407,978,"Sepsis, unknown",162.6,-10143,14254,Alive,Med-Surg ICU,Step-Down Unit (SDU),1,admit,69.5,7546,Alive,027-101963,False
+2684386,2153201,Male,70.0,405,988,"Bleeding, lower GI",165.1,-73,6336,Alive,Med-Surg ICU,Direct Admit,1,admit,67.6,3294,Alive,027-103257,False
+2687675,2156264,Male,36.0,383,983,"CVA, cerebrovascular accident/stroke",188.0,-220,13293,Alive,Med-Surg ICU,Direct Admit,1,admit,89.9,1840,Alive,027-103514,False
+2692627,2160853,Male,35.0,390,966,"Overdose, street drugs (opiates, cocaine, amphetamine)",182.9,-393,7559,Alive,Med-Surg ICU,Emergency Department,1,admit,90.7,3856,Alive,027-101606,False
+2694977,2162996,Male,33.0,407,978,Drug withdrawal,170.2,-730,4215,Alive,Med-Surg ICU,Emergency Department,1,admit,59.0,4215,Alive,027-103373,False
+2696071,2164018,Male,64.0,402,987,"Angina, unstable (angina interferes w/quality of life or meds are tolerated poorly)",175.3,-166,6333,Alive,Med-Surg ICU,Emergency Department,1,admit,63.5,4965,Alive,027-100892,False
+2703113,2170563,Male,44.0,391,951,"Hypertension, uncontrolled (for cerebrovascular accident-see Neurological System)",196.0,-157,1178,Alive,Med-Surg ICU,Emergency Department,1,admit,138.7,1178,Alive,027-10104,False
+2708837,2175881,Male,75.0,400,998,"Sepsis, GI",177.8,-19985,1988,Expired,Med-Surg ICU,Floor,1,admit,72.4,1988,Expired,027-101085,False
+2712662,2179453,Male,41.0,407,978,Seizures (primary-no structural brain disease),175.3,-185,3855,Alive,Med-Surg ICU,Emergency Department,1,admit,72.0,3855,Alive,027-102287,False
+2715137,2181762,Female,36.0,389,979,Diabetic ketoacidosis,154.9,-215,6716,Alive,Med-Surg ICU,Emergency Department,1,admit,74.8,5812,Alive,027-102369,False
+2717280,2183753,Male,70.0,384,991,"CHF, congestive heart failure",172.7,-8379,14375,Alive,Med-Surg ICU,Floor,1,admit,122.47,4487,Alive,027-100063,False
+2723117,2189189,Male,40.0,383,983,"Bleeding, upper GI",185.4,-422,1374,Alive,Med-Surg ICU,Emergency Department,1,admit,72.7,1071,Alive,027-104512,False
+2729735,2195302,Male,87.0,391,951,"Sepsis, pulmonary",177.8,-1213,4573,Expired,Med-Surg ICU,Floor,1,admit,75.1,4573,Expired,027-101725,False
+2735284,2200502,Male,75.0,382,969,Rhythm disturbance (ventricular),183.0,-152,1389,Alive,CCU-CTICU,Emergency Department,1,admit,76.3,1389,Alive,027-101944,False
+2737792,2202829,Male,84.0,388,962,"GI obstruction, surgery for (including lysis of adhesions)",185.4,-1834,8723,Alive,Med-Surg ICU,Operating Room,1,admit,77.2,1512,Alive,027-100719,False
+2738362,2203364,Male,52.0,387,970,"Infarction, acute myocardial (MI)",170.2,-72,2858,Alive,Med-Surg ICU,Direct Admit,1,admit,84.0,1336,Alive,027-101668,False
+2750255,2214363,Male,53.0,403,977,Drug withdrawal,175.0,-2353,4232,Alive,Med-Surg ICU,Floor,1,admit,62.2,1622,Alive,027-100929,False
+2752622,2216556,Female,81.0,400,998,"Sepsis, pulmonary",152.4,-780,14861,Expired,Med-Surg ICU,Emergency Department,1,admit,40.4,7715,Alive,027-10160,False
+2755766,2219469,Male,75.0,402,987,"Endarterectomy, carotid",185.4,-381,1379,Alive,Med-Surg ICU,Recovery Room,1,admit,89.4,1379,Alive,027-104702,False
+2761246,2224542,Male,69.0,408,957,"Bleeding, GI-location unknown",186.7,-359,2771,Alive,Med-Surg ICU,Emergency Department,1,admit,72.6,2771,Alive,027-100536,False
+2768566,2231287,Male,31.0,396,968,Rhythm disturbance (conduction defect),170.0,-58,3677,Alive,Cardiac ICU,Emergency Department,1,admit,117.0,3677,Alive,027-102872,False
+2773804,2236159,Male,23.0,404,980,"CVA, cerebrovascular accident/stroke",178.0,-111,6844,Alive,Med-Surg ICU,Emergency Department,1,admit,77.1,4454,Alive,027-109407,False
+2774467,2236773,Male,46.0,398,1000,Diabetic hyperglycemic hyperosmolar nonketotic coma (HHNC),188.0,-226,11189,Alive,CCU-CTICU,Emergency Department,1,admit,120.1,8455,Alive,027-105179,False
+2776590,2238737,Male,75.0,404,980,"Bleeding, lower GI",180.0,-1,4248,Alive,Med-Surg ICU,Emergency Department,1,admit,109.7,1036,Alive,027-100956,False
+2781413,2243225,Female,60.0,389,979,"Infarction, acute myocardial (MI)",152.4,-293,3228,Alive,Med-Surg ICU,Emergency Department,1,admit,61.2,293,Alive,027-10162,False
+2786504,2247946,Male,39.0,403,977,"Bleeding, upper GI",185.0,-32061,3081,Alive,Med-Surg ICU,Step-Down Unit (SDU),3,readmit,70.3,3047,Alive,027-100000,False
+2801211,2261522,Female,74.0,398,1000,"Bleeding, GI-location unknown",165.1,-456,7869,Alive,CCU-CTICU,Emergency Department,1,admit,65.0,2380,Alive,027-110512,False
+2805423,2265418,Male,82.0,382,973,Aortic valve replacement (isolated),172.7,-432,11312,Alive,CSICU,Operating Room,1,admit,70.3,8743,Alive,027-100313,False
+2813307,2272743,Female,30.0,398,1000,Alcohol withdrawal,163.0,-126,4284,Alive,CCU-CTICU,Emergency Department,1,admit,117.1,4284,Alive,027-115801,False
+2819402,2278382,Male,66.0,402,987,"Sepsis, GI",182.9,-186,5606,Alive,Med-Surg ICU,Emergency Department,1,admit,67.1,2740,Alive,027-101412,False
+2820527,2279412,Male,90.0,397,971,"Arrest, respiratory (without cardiac arrest)",160.0,-3236,547,Expired,Med-Surg ICU,Emergency Department,1,admit,66.9,547,Expired,027-100706,True
+2831222,2289310,Male,85.0,392,952,"Sepsis, pulmonary",162.6,-206,1487,Expired,Cardiac ICU,Emergency Department,1,admit,84.8,1487,Expired,027-104923,False
+2833930,2291793,Male,48.0,398,1000,"Angina, unstable (angina interferes w/quality of life or meds are tolerated poorly)",172.7,-147,1743,Alive,CCU-CTICU,Emergency Department,1,admit,90.0,1743,Alive,027-100559,False
+2846485,2303453,Male,59.0,405,988,"Sepsis, pulmonary",165.1,-227,24652,Alive,Med-Surg ICU,Emergency Department,1,admit,72.6,23169,Alive,027-101020,False
+2853358,2309782,Female,65.0,399,999,"Renal failure, acute",157.5,-250,5317,Alive,Med-Surg ICU,Emergency Department,1,admit,54.43,2617,Alive,027-111437,False
+2855098,2311392,Male,75.0,400,998,"Hypovolemia (including dehydration, Do not include shock states)",177.8,-211,9662,Alive,Med-Surg ICU,Emergency Department,1,admit,74.8,3566,Alive,027-101085,False
+2864521,2320104,Male,22.0,391,951,Seizures (primary-no structural brain disease),170.0,-218,9702,Alive,Med-Surg ICU,Emergency Department,1,admit,66.6,6230,Alive,027-100217,False
+2866893,2322315,Male,46.0,402,987,"Sepsis, GI",165.1,-1493,10506,Alive,Med-Surg ICU,Floor,1,admit,95.7,4401,Alive,027-100801,False
+2868265,2323588,Male,79.0,389,979,Rhythm disturbance (conduction defect),177.8,-1,4003,Alive,Med-Surg ICU,Direct Admit,1,admit,80.0,2481,Alive,027-101210,False
+2869455,2324694,Female,50.0,399,999,Diabetic ketoacidosis,167.6,-285,5312,Alive,Med-Surg ICU,Emergency Department,1,admit,38.6,5267,Alive,027-111244,False
+2872638,2327632,Male,63.0,382,969,"CHF, congestive heart failure",175.0,-5,1974,Alive,CCU-CTICU,Direct Admit,1,admit,61.5,797,Alive,027-100892,False
+2873463,2328417,Male,69.0,396,968,"Sepsis, pulmonary",177.0,-120,5655,Alive,Cardiac ICU,Emergency Department,1,admit,83.5,2701,Alive,027-101535,False
+2879352,2333901,Female,73.0,396,968,Acid-base/electrolyte disturbance,168.0,-51,2028,Alive,Cardiac ICU,Emergency Department,1,admit,110.0,2028,Alive,027-104039,False
+2880131,2334625,Female,64.0,393,1001,"Hypertension, uncontrolled (for cerebrovascular accident-see Neurological System)",157.5,-244,5796,Alive,Med-Surg ICU,Emergency Department,1,admit,66.2,1430,Alive,027-10309,False
+2883334,2337571,Male,77.0,382,969,"CHF, congestive heart failure",175.3,-96,29644,Alive,CCU-CTICU,Emergency Department,1,admit,100.6,25420,Alive,027-101455,False
+2886662,2340658,Male,33.0,405,988,Diabetic ketoacidosis,170.2,-272,2912,Alive,Med-Surg ICU,Emergency Department,1,admit,76.7,1310,Alive,027-102775,False
+2891211,2344867,Male,65.0,394,996,"Infarction, acute myocardial (MI)",177.8,-323,5534,Alive,CCU-CTICU,Emergency Department,1,admit,135.2,957,Alive,027-100022,False
+2892403,2345984,Male,69.0,392,952,"CHF, congestive heart failure",185.4,-2971,11812,Alive,Cardiac ICU,Floor,1,admit,77.0,6307,Alive,027-100451,False
+2892404,2345984,Male,69.0,392,952,Cardiomyopathy,185.4,-10376,4407,Alive,Cardiac ICU,Floor,2,readmit,76.5,4407,Alive,027-100451,False
+2893348,2346863,Male,68.0,393,1001,"CHF, congestive heart failure",180.3,-1270,3189,Alive,Med-Surg ICU,Floor,1,admit,147.6,3189,Alive,027-101368,False
+2894029,2347509,Female,55.0,404,980,"Sepsis, pulmonary",155.0,-860,11300,Alive,Med-Surg ICU,Emergency Department,1,admit,62.5,4657,Alive,027-108825,False
+2895549,2348906,Male,47.0,398,1000,"Encephalopathy, hepatic",185.0,-5837,8638,Expired,CCU-CTICU,Floor,1,admit,70.2,8638,Expired,027-105179,False
+2897465,2350685,Male,40.0,389,979,Seizures (primary-no structural brain disease),180.3,-206,3215,Alive,Med-Surg ICU,Emergency Department,1,admit,107.5,1564,Alive,027-103340,False
+2905728,2357739,Male,69.0,413,1004,"Aneurysm, abdominal aortic",177.0,-476,1573,Alive,CCU-CTICU,Operating Room,1,admit,114.0,1318,Alive,028-10462,False
+2906936,2358676,Female,88.0,412,1016,Pelvis/hip trauma,155.0,-930,5073,Alive,MICU,Operating Room,1,admit,55.0,1126,Alive,028-12171,False
+2914101,2364196,Male,83.0,413,1012,"CVA, cerebrovascular accident/stroke",168.0,-173,14283,Alive,Neuro ICU,Emergency Department,1,admit,59.0,4302,Alive,028-10252,False
+2940544,2384698,Female,83.0,413,1004,Cardiac arrest (with or without respiratory arrest; for respiratory arrest see Respiratory System),178.0,-115,2956,Expired,CCU-CTICU,Emergency Department,1,admit,82.1,2931,Expired,028-10115,False
+2942873,2386509,Male,65.0,411,1015,"Sepsis, unknown",173.0,-655,22376,Alive,MICU,Floor,1,admit,75.0,828,Alive,028-10473,False
+2950802,2392683,Male,45.0,412,1016,Asthma,177.0,-654,2934,Alive,MICU,Floor,1,admit,86.0,1387,Alive,028-13009,False
+2953061,2394384,Male,70.0,413,1004,"Cardiovascular surgery, other",177.0,-321,741,Expired,CCU-CTICU,Operating Room,1,admit,96.0,741,Expired,028-10409,False
+2980454,2415468,Male,67.0,412,1016,"Infarction, acute myocardial (MI)",180.0,-476,2607,Alive,MICU,Emergency Department,1,admit,107.0,1123,Alive,028-10042,False
+2982293,2416912,Female,82.0,412,1016,"Coma/change in level of consciousness (for hepatic see GI, for diabetic see Endocrine, if related to cardiac arrest, see CV)",152.0,-1964,5015,Expired,MICU,Step-Down Unit (SDU),3,readmit,61.0,5018,Expired,028-10678,False
+2994833,2426639,Male,72.0,412,1016,Emphysema/bronchitis,178.0,-11,8568,Alive,MICU,Emergency Department,1,admit,77.0,2378,Alive,028-12475,False
+3021108,2449004,Male,55.0,417,1019,"Embolus, pulmonary",190.5,-2045,3839,Alive,Med-Surg ICU,Emergency Department,1,admit,108.6,2644,Alive,029-10070,False
+3025797,2453027,Male,85.0,416,1021,"Cancer-colon/rectal, surgery for (including abdominoperineal resections)",172.7,-550,14636,Alive,SICU,Operating Room,1,admit,76.8,6119,Alive,029-10089,False
+3027284,2454319,Male,74.0,417,1019,"CHF, congestive heart failure",180.0,-12406,7303,Expired,Med-Surg ICU,Floor,2,readmit,112.5,7244,Expired,029-10096,False
+3029852,2456526,Female,52.0,416,1017,"Infarction, acute myocardial (MI)",157.5,-116,1385,Alive,CCU-CTICU,Direct Admit,1,admit,87.5,1385,Alive,029-1003,False
+3030641,2457199,Male,75.0,417,1019,"Infarction, acute myocardial (MI)",180.3,-1486,2561,Alive,Med-Surg ICU,Floor,1,admit,121.0,1343,Alive,029-10139,False
+3031944,2458298,Male,75.0,416,1017,Aortic valve replacement (isolated),203.2,-608,5702,Alive,CCU-CTICU,Operating Room,1,admit,112.0,1660,Alive,029-10071,False
+3033797,2459918,Female,44.0,417,1019,Cosmetic surgery (all),149.9,-569,1150,Alive,Med-Surg ICU,Recovery Room,1,admit,67.5,1150,Alive,029-10275,False
+3034194,2460265,Male,56.0,425,1034,"Pneumonia, bacterial",193.0,0,10309,Alive,Med-Surg ICU,Emergency Department,1,admit,108.4,3241,Alive,030-12359,False
+3038707,2464217,Female,78.0,423,1036,"Rhythm disturbance (atrial, supraventricular)",154.9,-171,1231,Alive,Med-Surg ICU,Emergency Department,1,admit,81.8,1231,Alive,030-1529,False
+3038770,2464271,Female,77.0,422,1025,,149.9,-35,4036,Alive,Med-Surg ICU,Emergency Department,1,stepdown/other,66.7,2806,Alive,030-10035,False
+3047675,2472059,Female,45.0,422,1025,Pancreatitis,154.9,-120,2535,Alive,Med-Surg ICU,Emergency Department,1,admit,85.7,2259,Alive,030-10286,False
+3048982,2473221,Male,83.0,425,1034,"Overdose, sedatives, hypnotics, antipsychotics, benzodiazepines",173.0,-465,5538,Alive,Med-Surg ICU,Floor,1,admit,75.3,2690,Alive,030-1005,False
+3053511,2477192,Female,25.0,419,1030,"Cardiovascular medical, other",154.9,-1171,5674,Alive,Med-Surg ICU,Floor,1,admit,128.8,4235,Alive,030-12027,False
+3055167,2478642,Male,54.0,425,1034,,173.0,-88,4061,Alive,Med-Surg ICU,Emergency Department,1,admit,120.0,1045,Alive,030-11288,False
+3069211,2490981,Female,56.0,424,1041,Seizures (primary-no structural brain disease),157.5,-67,4000,Alive,Med-Surg ICU,Emergency Department,1,admit,52.2,2423,Alive,030-11705,False
+3070432,2492079,Male,54.0,425,1034,"Respiratory - medical, other",167.6,-92,12643,Alive,Med-Surg ICU,Emergency Department,1,admit,118.2,12643,Alive,030-11288,False
+3086265,2506118,Female,83.0,424,1041,"Pneumonia, bacterial",152.4,-185,12505,Alive,Med-Surg ICU,Emergency Department,1,admit,66.9,9910,Alive,030-11571,False
+3086494,2506323,Female,34.0,424,1041,"Hepatic failure, acute",165.1,-51,2756,Alive,Med-Surg ICU,Emergency Department,1,admit,75.9,1256,Alive,030-10247,False
+3086799,2506588,Male,35.0,422,1025,"Chest pain, unknown origin",175.3,-54,2093,Alive,Med-Surg ICU,Emergency Department,1,admit,82.3,2055,Alive,030-12442,False
+3094334,2513201,Male,54.0,422,1025,"Rhythm disturbance (atrial, supraventricular)",182.9,-21,618,Alive,Med-Surg ICU,Emergency Department,1,admit,113.4,605,Alive,030-12393,False
+3104196,2521840,Male,56.0,425,1034,,193.0,-86,665,Alive,Med-Surg ICU,Floor,1,admit,102.0,665,Alive,030-12359,False
+3111371,2528104,Male,39.0,424,1041,Drug withdrawal,162.6,-119,4410,Alive,Med-Surg ICU,Other Hospital,1,admit,78.2,4410,Alive,030-10670,False
+3112826,2529366,Female,89.0,422,1025,"CHF, congestive heart failure",157.5,-141,6703,Alive,Med-Surg ICU,Emergency Department,1,admit,76.6,1115,Alive,030-12693,False
+3115052,2531299,Female,75.0,420,1027,Thoracotomy for lung cancer,165.1,-1563,5568,Alive,SICU,Operating Room,1,admit,69.5,1350,Alive,030-10040,False
+3115505,2531712,Female,42.0,420,1029,Asthma,154.9,-91,5391,Alive,Cardiac ICU,Emergency Department,1,admit,79.1,2416,Alive,030-10012,False
+3124638,2539746,Female,89.0,422,1025,"CHF, congestive heart failure",157.5,-41,5448,Alive,Med-Surg ICU,Emergency Department,1,admit,71.7,5192,Alive,030-12693,False
+3124669,2539774,Male,54.0,419,1030,"Overdose, analgesic (aspirin, acetaminophen)",170.18,-58,5228,Alive,Med-Surg ICU,Emergency Department,1,admit,103.87,2045,Alive,030-10893,False
+3126933,2541766,Male,47.0,424,1041,"Respiratory - medical, other",185.4,-163,938,Alive,Med-Surg ICU,Emergency Department,1,admit,85.7,920,Alive,030-1057,False
+3130379,2544834,Female,41.0,424,1041,"Respiratory - medical, other",154.9,-1173,6155,Alive,Med-Surg ICU,Floor,1,admit,90.7,6025,Alive,030-12627,False
+3132106,2546318,Male,83.0,439,1045,"Cancer-small intestinal, surgery for",178.0,-52,12550,Alive,Med-Surg ICU,Operating Room,1,admit,86.9,3960,Alive,031-10049,False
+3132610,2546743,Male,54.0,439,1045,,,-301,783,Alive,Med-Surg ICU,,1,admit,,742,Alive,031-10079,False
+3132737,2546852,Male,55.0,428,1048,,162.56,-9961,1766,Alive,Med-Surg ICU,,1,admit,51.5,1755,Alive,031-10061,False
+3134824,2548573,Male,75.0,436,1053,"Rhythm disturbance (atrial, supraventricular)",175.3,-91,9813,Alive,Med-Surg ICU,Emergency Department,1,admit,75.0,6330,Alive,031-11260,False
+3136745,2550196,Male,76.0,433,1044,"Arrest, respiratory (without cardiac arrest)",177.8,-571,13810,Alive,Med-Surg ICU,Emergency Department,1,admit,122.0,11251,Alive,031-11538,False
+3139600,2552585,Male,74.0,439,1045,"Bleeding, lower GI",187.0,-5767,1902,Alive,Med-Surg ICU,Step-Down Unit (SDU),1,admit,106.8,1850,Alive,031-10329,False
+3139700,2552668,Male,77.0,428,1048,"Pneumonia, other",175.3,-930,11806,Alive,Med-Surg ICU,Step-Down Unit (SDU),1,admit,68.1,1465,Alive,031-10510,False
+3139987,2552918,Male,54.0,434,1051,Alcohol withdrawal,182.8,-2573,7244,Alive,Med-Surg ICU,Floor,1,admit,104.8,1405,Alive,031-10563,False
+3140613,2553437,Male,54.0,436,1053,"Rhythm disturbance (atrial, supraventricular)",190.5,-70,1459,Alive,Med-Surg ICU,Emergency Department,1,admit,125.0,1449,Alive,031-10870,False
+3142620,2555113,Male,22.0,436,1053,Diabetic ketoacidosis,175.3,-123,3772,Alive,Med-Surg ICU,Emergency Department,1,admit,80.0,2450,Alive,031-10850,False
+3142795,2555258,Male,73.0,429,1057,"Sepsis, pulmonary",183.0,-116,4213,Expired,Med-Surg ICU,Emergency Department,1,admit,86.2,2235,Alive,031-10172,False
+3143234,2555634,Female,58.0,433,1044,,,-5643,7318,Alive,Med-Surg ICU,Emergency Department,1,admit,,7316,Alive,031-10785,False
+3144143,2556406,Female,34.0,429,1057,Diabetic ketoacidosis,155.0,-84,1862,Alive,Med-Surg ICU,Emergency Department,1,admit,72.5,1520,Alive,031-10598,False
+3144334,2556548,Male,74.0,437,1047,"Coma/change in level of consciousness (for hepatic see GI, for diabetic see Endocrine, if related to cardiac arrest, see CV)",185.0,-5438,9953,Expired,Med-Surg ICU,Floor,1,admit,73.6,6110,Alive,031-12145,False
+3144615,2556774,Male,64.0,437,1047,"Sepsis, GI",175.3,-72,667,Expired,Med-Surg ICU,Emergency Department,1,admit,69.3,664,Expired,031-1029,False
+3145378,2557416,Male,90.0,429,1057,"CHF, congestive heart failure",165.0,-185,6270,Alive,Med-Surg ICU,Emergency Department,1,admit,60.2,3397,Alive,031-10265,True
+3148216,2559808,Male,61.0,435,1055,Thoracotomy for lung cancer,176.0,-700,9569,Alive,Med-Surg ICU,Operating Room,1,admit,96.5,2625,Alive,031-10167,False
+3148997,2560458,Male,73.0,438,1049,"Bleeding, lower GI",172.7,-4670,8550,Alive,Med-Surg ICU,Floor,1,admit,113.7,8190,Alive,031-10541,False
+3149046,2560492,Female,71.0,436,1053,"Sepsis, pulmonary",159.7,-69,7181,Alive,Med-Surg ICU,Emergency Department,1,admit,81.8,3510,Alive,031-10706,False
+3150352,2561598,Male,81.0,440,1043,"GI medical, other",172.0,-17,1487,Alive,Med-Surg ICU,Other Hospital,1,admit,112.0,308,Alive,031-10200,False
+3153393,2564121,Female,53.0,433,1044,Cardiac arrest (with or without respiratory arrest; for respiratory arrest see Respiratory System),152.0,-185,894,Alive,Med-Surg ICU,Emergency Department,1,admit,50.0,2290,Alive,031-11108,False
+3154481,2565042,Male,71.0,436,1053,"Rhythm disturbance (atrial, supraventricular)",178.0,-102,13377,Alive,Med-Surg ICU,Emergency Department,1,admit,93.4,6235,Alive,031-11204,False
+3155299,2565711,Female,35.0,429,1057,Diabetic ketoacidosis,155.0,-122,3449,Alive,Med-Surg ICU,Direct Admit,1,admit,74.5,3449,Alive,031-10598,False
+3155988,2566275,Female,37.0,439,1045,"Overdose, analgesic (aspirin, acetaminophen)",170.1,-133,3548,Alive,Med-Surg ICU,Emergency Department,1,admit,163.0,2337,Alive,031-10594,False
+3156990,2567121,Male,48.0,428,1048,Diabetic ketoacidosis,175.3,-104,2702,Alive,Med-Surg ICU,Emergency Department,1,admit,92.9,905,Alive,031-10245,False
+3157608,2567635,Male,39.0,433,1044,"Overdose, alcohols (bethanol, methanol, ethylene glycol)",,-209,5520,Alive,Med-Surg ICU,Emergency Department,1,admit,100.0,3806,Alive,031-10402,False
+3158680,2568498,Male,59.0,438,1049,Emphysema/bronchitis,170.0,-5953,8689,Alive,Med-Surg ICU,Floor,1,admit,76.0,4662,Alive,031-10300,False
+3159124,2568870,Male,68.0,439,1045,"Rhythm disturbance (atrial, supraventricular)",188.0,-121,10780,Alive,Med-Surg ICU,Emergency Department,1,admit,78.3,678,Alive,031-10160,False
+3159396,2569084,Male,48.0,437,1047,Cardiac arrest (with or without respiratory arrest; for respiratory arrest see Respiratory System),180.0,-130,594,Alive,Med-Surg ICU,Emergency Department,1,admit,99.4,594,Alive,031-12135,False
+3160233,2569783,Male,55.0,428,1048,"Obstruction-airway (i.e., acute epiglottitis, post-extubation edema, foreign body, etc)",147.3,-121,4277,Alive,Med-Surg ICU,Emergency Department,1,admit,70.0,2965,Alive,031-10444,False
+3163046,2572133,Male,57.0,443,1059,"Genitourinary surgery, other",182.9,-768,31337,Alive,SICU,Operating Room,1,admit,88.45,1086,Alive,032-10119,False
+3172946,2580438,Male,55.0,443,1068,"CHF, congestive heart failure",175.0,-238,7708,Alive,Neuro ICU,Emergency Department,1,admit,116.0,3405,Alive,032-10133,False
+3177225,2584013,Female,60.0,443,1071,Mitral valve repair,170.0,-4314,20028,Alive,CCU-CTICU,Operating Room,1,admit,86.4,18460,Alive,032-10022,False
+3183245,2589027,Female,40.0,443,1063,"Embolus, pulmonary",165.1,-277,4038,Alive,MICU,Emergency Department,1,admit,95.5,4038,Alive,032-1001,False
+3204052,2606648,Male,56.0,444,1079,Cardiac arrest (with or without respiratory arrest; for respiratory arrest see Respiratory System),185.4,-148,2946,Expired,Med-Surg ICU,Emergency Department,1,admit,72.5,2946,Expired,033-10115,False
+3205786,2608275,Male,65.0,449,1082,"Neoplasm-cranial, surgery for (excluding transphenoidal)",177.2,-624,4190,Alive,Neuro ICU,Operating Room,1,admit,87.5,1743,Alive,033-10182,False
+3207238,2609635,Female,76.0,445,1087,"Sepsis, GI",149.9,-12854,26532,Alive,Med-Surg ICU,Floor,2,readmit,65.17,5959,Alive,033-11788,False
+3223634,2625056,Male,87.0,452,1074,Rhythm disturbance (conduction defect),177.8,-924,7334,Alive,MICU,Step-Down Unit (SDU),1,admit,104.7,2908,Alive,033-10303,False
+3225620,2626910,Male,70.0,452,1074,"Bleeding, upper GI",177.8,-463,14078,Alive,MICU,Emergency Department,1,admit,114.5,2804,Alive,033-10202,False
+3225660,2626946,Male,74.0,452,1074,Rhythm disturbance (ventricular),183.0,-7,5682,Alive,MICU,Other Hospital,1,admit,102.7,1282,Alive,033-10295,False
+3231363,2632266,Male,79.0,452,1074,"Infarction, acute myocardial (MI)",170.0,-21,18714,Alive,MICU,Other Hospital,1,admit,105.0,5489,Alive,033-10096,False
+3233306,2634082,Male,77.0,449,1078,"Pneumonia, bacterial",172.7,-374,3546,Expired,Med-Surg ICU,Floor,1,admit,89.4,3457,Expired,033-10137,False
+3235765,2636368,Female,69.0,445,1087,"Sepsis, unknown",157.48,-65,8105,Alive,Med-Surg ICU,Emergency Department,1,admit,68.94,2744,Alive,033-10548,False
+3237558,2638037,Male,81.0,449,1078,"Cardiovascular medical, other",190.5,-650,11495,Alive,Med-Surg ICU,Floor,1,admit,67.5,1671,Alive,033-10133,False
+3238529,2638963,Male,72.0,444,1079,"Bleeding, GI from esophageal varices/portal hypertension",172.72,-253,5415,Alive,Med-Surg ICU,Emergency Department,1,admit,125.9,2560,Alive,033-10044,False
+3239262,2639663,Male,88.0,445,1087,"GI obstruction, surgery for (including lysis of adhesions)",167.6,-708,26722,Expired,Med-Surg ICU,Recovery Room,1,admit,83.3,20892,Alive,033-10161,False
+3242309,2642507,Male,73.0,444,1079,"Bleeding, GI-location unknown",172.7,-173,12733,Alive,Med-Surg ICU,Emergency Department,1,admit,104.3,1091,Alive,033-10044,False
+3333068,2724885,Male,73.0,458,1109,"Hypovolemia (including dehydration, Do not include shock states)",172.7,0,10729,Alive,Cardiac ICU,Other Hospital,1,admit,63.3,780,Alive,035-10028,False
+3334456,2726134,Male,55.0,458,1111,"Cancer-colon/rectal, surgery for (including abdominoperineal resections)",188.0,-445,8657,Alive,SICU,Operating Room,1,admit,92.4,3020,Alive,035-10018,False
+3334564,2726234,Male,51.0,458,1111,Pelvis/hip trauma,188.0,-463,10115,Alive,SICU,Emergency Department,1,admit,85.0,2674,Alive,035-10003,False
+3344943,2735607,Female,63.0,459,1108,"GI obstruction, surgery for (including lysis of adhesions)",165.1,-5799,51583,Alive,Med-Surg ICU,Operating Room,1,admit,133.3,2473,Alive,035-10391,False
+3353113,2742979,Male,50.0,459,1108,Drug withdrawal,188.0,-1698,4510,Alive,Med-Surg ICU,Floor,1,admit,88.0,2694,Alive,035-10030,False

@@ -1,4 +1,3 @@
-
 import argparse
 import time
 import pandas as pd
@@ -7,7 +6,8 @@ from redis_connection import check_connection, r
 from patient_manager import update_patient_vitals
 from data_quality import validate_measurements
 from mews import calculate_adapted_mews
-from alerts import create_alert, alert_reason
+from alerts import create_alert, alert_reason, build_alert_doc
+from event import build_event
 
 
 PERIODIC_COLUMNS = {
@@ -129,7 +129,7 @@ def replay(periodic_path, aperiodic_path, speed=60, max_events=None):
             offset
         )
 
-        # 2. Validate measurements.
+        # 2. Validate measurements (completeness, validity, confidence).
         validate_measurements(patient_id)
 
         # 3. Calculate FULL or PARTIAL score.
@@ -167,19 +167,24 @@ def replay(periodic_path, aperiodic_path, speed=60, max_events=None):
                         f"patient:{patient_id}"
                     )
 
-                    reason = alert_reason(patient_data)
+                    # Common event: same format for all databases.
+                    event = build_event(patient_id, offset, patient_data)
 
-                    if score_type == "PARTIAL":
-                        reason += (
-                            " (PARTIAL score: temperature missing)"
-                        )
+                    # List of reasons (array in MongoDB).
+                    reasons = alert_reason(patient_data)
 
-                    create_alert(
+                    alert_id = create_alert(
                         patient_id,
                         result["adapted_mews_score"],
                         level,
-                        reason
+                        reasons,
+                        score_type
                     )
+
+                    # Document ready for MongoDB (same alert_id as Redis).
+                    alert_doc = build_alert_doc(alert_id, event, reasons)
+
+                    # TODO MongoDB: insert_alert(alert_doc)
 
                     # Remember this event permanently in Redis.
                     r.sadd(ALERT_DEDUP_KEY, fingerprint)

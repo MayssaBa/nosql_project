@@ -1,19 +1,27 @@
-
 from redis_connection import r
-from mews import calculate_mews
+from data_quality import validate_measurements
+from mews import calculate_adapted_mews
+
+PID = "TEST001"
 
 # Create a test patient with example measurements
-r.hset("patient:TEST001", mapping={
+r.hset(f"patient:{PID}", mapping={
     "heart_rate": 115,
     "systolic_bp": 95,
     "respiratory_rate": 24,
-    "temperature": 38.7
+    "temperature": 38.7,
+    "spo2": 93,
 })
 
-# Calculate the score
-result = calculate_mews("TEST001")
+# 1. Data quality (completeness, validity, confidence)
+print(validate_measurements(PID))
 
-print(result)
+# 2. Score
+print(calculate_adapted_mews(PID))
 
-# Check what was saved in Redis
-print(r.hgetall("patient:TEST001"))
+# 3. What was saved in Redis
+print(r.hgetall(f"patient:{PID}"))
+
+# Clean up so the test patient does not pollute the real ranking
+r.delete(f"patient:{PID}")
+r.zrem("patient_risk", PID)

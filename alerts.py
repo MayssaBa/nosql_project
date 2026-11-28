@@ -1,8 +1,10 @@
+from datetime import datetime
 
 from redis_connection import r
 
 
 def alert_reason(patient):
+    """Return the reasons as a LIST (MongoDB stores them as an array)."""
 
     reasons = []
 
@@ -36,21 +38,32 @@ def alert_reason(patient):
     except (ValueError, TypeError):
         pass
 
-    return ", ".join(reasons) if reasons else "Elevated MEWS score"
+    return reasons if reasons else ["Elevated MEWS score"]
 
 
-def create_alert(patient_id, mews_score, severity, reason):
+def create_alert(patient_id, mews_score, severity, reasons, score_type="FULL"):
+    """Create the alert in Redis and return its id.
+
+    reasons: list of strings.
+    The Redis hash keeps a text version of the reasons, so the existing
+    dashboards keep working (they look for "(PARTIAL score:" in it).
+    """
 
     alert_id = str(r.incr("alert_counter"))
 
     key = f"alert:{alert_id}"
+
+    reason_text = ", ".join(reasons)
+    if score_type == "PARTIAL":
+        reason_text += " (PARTIAL score: temperature missing)"
 
     r.hset(key, mapping={
         "alert_id": alert_id,
         "patient_id": str(patient_id),
         "mews": str(mews_score),
         "severity": severity,
-        "reason": reason,
+        "reason": reason_text,
+        "score_type": score_type,
         "acknowledged": "false"
     })
 
@@ -59,6 +72,31 @@ def create_alert(patient_id, mews_score, severity, reason):
     print(f"Alert created: {alert_id}")
 
     return alert_id
+
+
+def build_alert_doc(alert_id, event, reasons):
+    """Build the MongoDB alert document from the common event.
+
+    The same alert_id as in Redis is kept, so Ack can update both.
+    """
+
+    return {
+        "alert_id": int(alert_id),
+        "patient_id": event["patient_id"],
+        "ts": datetime.fromisoformat(event["ts"]),
+        "level": event["level"],
+        "mews": event["mews"],
+        "score_type": event["score_type"],
+        "reasons": reasons,
+        "vitals_snapshot": {
+            k: event[k]
+            for k in ("hr", "rr", "spo2", "sbp", "temp",
+                      "confidence", "quality")
+        },
+        "status": "open",
+        "acked_by": None,
+        "acked_at": None,
+    }
 
 
 def get_active_alerts():
