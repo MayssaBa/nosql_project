@@ -1,3 +1,0 @@
-rows=227164
-stays=500
-sha256=6f9c850f14e6dd5f90bea2cadb2aae8c4309b7153a0a294b89ce51b4ffff9fdd
