@@ -23,8 +23,12 @@ CASSANDRA_KEYSPACE = os.getenv("CASSANDRA_KEYSPACE", "healthtwin")
 
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 MONGO_DB = os.getenv("MONGO_DB", "healthtwin")
+MONGO_PATIENTS_COLLECTION = os.getenv("MONGO_PATIENTS_COLLECTION", "patients")
+MONGO_ANALYSES_COLLECTION = os.getenv("MONGO_ANALYSES_COLLECTION", "analyses")
 MONGO_ALERTS_COLLECTION = os.getenv("MONGO_ALERTS_COLLECTION", "alerts")
-MONGO_ACTIONS_COLLECTION = os.getenv("MONGO_ACTIONS_COLLECTION", "actions")
+MONGO_ACTIONS_COLLECTION = os.getenv(
+    "MONGO_ACTIONS_COLLECTION", "nurse_actions"
+)
 
 VITALS_CSV = os.getenv("VITALS_CSV", "donnees/propres/vitals_clean.csv")
 PATIENTS_CSV = os.getenv("PATIENTS_CSV", "donnees/propres/patient_clean.csv")

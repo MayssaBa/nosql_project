@@ -166,14 +166,16 @@ class VitalsStore:
         port=configuration.CASSANDRA_PORT,
         keyspace=configuration.CASSANDRA_KEYSPACE,
         retries=3,
+        connect_timeout=30,
+        control_connection_timeout=30,
     ):
         self.retries = retries
         self.cluster = Cluster(
             list(hosts),
             port=port,
             protocol_version=4,
-            connect_timeout=30,
-            control_connection_timeout=30,
+            connect_timeout=connect_timeout,
+            control_connection_timeout=control_connection_timeout,
             address_translator=DockerAddressTranslator(),
         )
         self.session = self.cluster.connect(keyspace)

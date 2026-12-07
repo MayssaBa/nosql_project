@@ -4,11 +4,13 @@ Lancer depuis la racine du depot :
     python -m streamlit run tableau_de_bord/application.py
 """
 
+import socket
+
 import pandas as pd
-import redis
 import streamlit as st
 
 import configuration
+from stockage.mongo_dossiers_alertes import MongoStore
 from stockage.redis_etat_courant import (
     acknowledge_alert,
     get_active_alerts,
@@ -42,9 +44,28 @@ VITALS = [
 # ---------- helpers ----------
 def redis_ok():
     try:
-        return r.ping()
-    except (redis.RedisError, OSError):
+        with socket.create_connection(
+            (configuration.REDIS_HOST, configuration.REDIS_PORT),
+            timeout=3,
+        ):
+            return True
+    except OSError:
         return False
+
+
+def open_mongo_store():
+    store = None
+    try:
+        store = MongoStore(server_selection_timeout_ms=3000)
+        store.client.admin.command("ping")
+        return store
+    except Exception:
+        if store is not None:
+            try:
+                store.close()
+            except Exception:
+                pass
+        return None
 
 
 def badge(level):
@@ -140,8 +161,15 @@ if run_clicked:
             )[configuration.CSV_ID_COLUMN].astype(str)
         )
         load_patients(configuration.PATIENTS_CSV, only_ids=ids)
-        replay(vitals_path, speed, int(max_events))
+        stats = replay(vitals_path, speed, int(max_events))
     st.sidebar.success("Replay finished.")
+    if any(stats["errors"].values()):
+        details = ", ".join(
+            f"{name}={count}"
+            for name, count in stats["errors"].items()
+            if count
+        )
+        st.sidebar.warning(f"Database errors: {details}")
 
 
 # ---------- main (auto-refreshing) ----------
@@ -207,8 +235,26 @@ def dashboard():
                 f"{reason}  \n_MEWS {a.get('mews', 'N/A')} · {score_type}_"
             )
             if cols[4].button("Acknowledge", key=f"ack_{a['alert_id']}"):
-                acknowledge_alert(a["alert_id"])
-                st.rerun(scope="fragment")
+                redis_ack = False
+                try:
+                    redis_ack = acknowledge_alert(a["alert_id"])
+                except Exception as exc:
+                    st.warning(f"Redis acknowledgement failed: {exc}")
+
+                mongo_ack = False
+                mongo = open_mongo_store()
+                if mongo is not None:
+                    try:
+                        mongo_ack = mongo.acknowledge_alert(a["alert_id"])
+                    except Exception as exc:
+                        st.warning(f"MongoDB acknowledgement failed: {exc}")
+                    finally:
+                        mongo.close()
+                else:
+                    st.warning("MongoDB unavailable; acknowledged in Redis only.")
+
+                if redis_ack or mongo_ack:
+                    st.rerun(scope="fragment")
 
     # --- Patient detail ---
     with tab_patient:

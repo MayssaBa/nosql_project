@@ -2,7 +2,9 @@ from datetime import datetime
 
 import mongomock
 
+from metier.format_evenement import build_event
 from stockage.mongo_dossiers_alertes import MongoStore
+from stockage.redis_etat_courant import build_alert_doc
 
 
 def make_store():
@@ -31,6 +33,70 @@ def make_alert(alert_id=1):
         "acked_by": None,
         "acked_at": None,
     }
+
+
+def make_patient(patientunitstayid=141168):
+    return {
+        "patientunitstayid": patientunitstayid,
+        "gender": "Female",
+        "age": "87",
+        "unittype": "Med-Surg ICU",
+    }
+
+
+def make_analysis(patientunitstayid=141168, window_start=95):
+    return {
+        "patientunitstayid": patientunitstayid,
+        "window_start": window_start,
+        "analysis_timestamp": datetime(2026, 1, 1, 1, 35),
+        "score_type": "FULL",
+        "mews_score": 6,
+        "normalized_score": 6.0,
+        "mews_complete": True,
+        "risk_level": "HIGH",
+        "measurements": {"heart_rate": 112.0},
+        "quality_indicators": {"available_components": 4},
+        "explanatory_factors": [],
+        "rule_version": "MEWS_v1",
+        "source_dataset": "eICU-CRD",
+    }
+
+
+def make_event(patientunitstayid=141168, offset=95):
+    return build_event(
+        patientunitstayid,
+        offset,
+        {
+            "heart_rate": "112",
+            "respiratory_rate": "24",
+            "spo2": "93",
+            "systolic_bp": "98",
+            "temperature": "38.6",
+            "adapted_mews_score": "6",
+            "normalized_risk_score": "6.0",
+            "risk_level": "HIGH",
+            "score_type": "FULL",
+            "quality": "ok",
+            "confidence": "1.0",
+        },
+    )
+
+
+def make_structured_alert(
+    alert_id=1,
+    patientunitstayid=141168,
+    window_start=95,
+    analysis_ref=None,
+):
+    return build_alert_doc(
+        str(alert_id),
+        make_event(patientunitstayid, window_start),
+        ["High heart rate"],
+        analysis_ref=analysis_ref,
+        window_start=window_start,
+        rule_version="MEWS_v1",
+        alert_type="MEWS",
+    )
 
 
 def test_insert_alert_is_idempotent():
@@ -78,3 +144,108 @@ def test_get_open_alerts_excludes_acknowledged():
     open_alerts = store.get_open_alerts()
 
     assert [alert["alert_id"] for alert in open_alerts] == [1]
+
+
+def test_build_alert_doc_uses_shared_id():
+    doc = make_structured_alert(alert_id=7)
+
+    assert doc["alert_id"] == 7
+    assert doc["patientunitstayid"] == 141168
+    assert doc["type"] == "MEWS"
+    assert doc["window_start"] == 95
+    assert doc["rule_version"] == "MEWS_v1"
+    assert doc["priority"] == "HIGH"
+    assert doc["status"] == "OPEN"
+    assert doc["reasons"] == ["High heart rate"]
+    assert doc["vitals_snapshot"]["hr"] == 112.0
+
+
+def test_create_alert_is_idempotent_by_rule_identity():
+    store = make_store()
+    store.create_indexes()
+    store.save_patient(make_patient())
+    first_ref = store.save_analysis(make_analysis(window_start=95))
+    second_ref = store.save_analysis(make_analysis(window_start=100))
+
+    first = store.create_alert(
+        make_structured_alert(1, window_start=95, analysis_ref=first_ref)
+    )
+    second = store.create_alert(
+        make_structured_alert(2, window_start=95, analysis_ref=second_ref)
+    )
+
+    assert store.alerts.count_documents({}) == 1
+    assert first["alert_id"] == 1
+    assert second["alert_id"] == 1
+    assert second["analysis_ref"] == first_ref
+
+
+def test_acknowledge_twice_creates_one_nurse_action():
+    store = make_store()
+    store.insert_alert(make_alert())
+
+    assert store.acknowledge_alert(1, "nurse") is True
+    assert store.acknowledge_alert(1, "other") is False
+
+    assert store.nurse_actions.count_documents({"alert_id": 1}) == 1
+
+
+def test_unknown_patient_has_no_analysis():
+    store = make_store()
+
+    assert store.get_patient(999) is None
+    assert store.save_analysis(
+        {
+            "patientunitstayid": 999,
+            "window_start": 0,
+            "rule_version": "MEWS_v1",
+        }
+    ) is None
+    assert store.get_analyses(999) == []
+
+
+def test_alert_without_acknowledgement_stays_open():
+    store = make_store()
+    store.insert_alert(make_alert())
+
+    saved = store.alerts.find_one({"alert_id": 1})
+
+    assert saved["status"] == "OPEN"
+    assert store.nurse_actions.count_documents({}) == 0
+    assert [alert["alert_id"] for alert in store.list_alerts(status="OPEN")] == [1]
+
+
+def test_list_alerts_filters_priority_patient_and_period():
+    store = make_store()
+    store.create_indexes()
+    store.save_patient(make_patient())
+    analysis_ref = store.save_analysis(make_analysis())
+    store.create_alert(
+        make_structured_alert(1, analysis_ref=analysis_ref)
+    )
+
+    alerts = store.list_alerts(
+        status="OPEN",
+        priority="HIGH",
+        patient=141168,
+        period=(datetime(2026, 1, 1), datetime(2026, 1, 2)),
+    )
+
+    assert len(alerts) == 1
+    assert alerts[0]["alert_id"] == 1
+
+
+def test_alert_links_analysis_ref():
+    store = make_store()
+    store.create_indexes()
+    store.save_patient(make_patient())
+    analysis_ref = store.save_analysis(make_analysis())
+
+    alert = store.create_alert(
+        make_structured_alert(1, analysis_ref=analysis_ref)
+    )
+    analyses = store.get_analyses(141168)
+
+    assert alert["analysis_ref"] == analysis_ref
+    assert len(analyses) == 1
+    assert analyses[0]["window_start"] == 95

@@ -1,10 +1,14 @@
 import csv
 import math
+import socket
 from datetime import datetime, timezone
 
 import redis
 
 import configuration
+
+
+REDIS_CONNECT_TIMEOUT_SECONDS = 3
 
 
 r = redis.Redis(
@@ -23,6 +27,11 @@ def patient_key(patientunitstayid):
 
 def check_connection():
     try:
+        with socket.create_connection(
+            (configuration.REDIS_HOST, configuration.REDIS_PORT),
+            timeout=REDIS_CONNECT_TIMEOUT_SECONDS,
+        ):
+            pass
         r.ping()
         print("Connected to Redis successfully!")
         return True
@@ -156,13 +165,30 @@ def alert_reason(patient):
     return reasons if reasons else ["Elevated MEWS score"]
 
 
-def create_alert(patientunitstayid, mews_score, severity, reasons, score_type="FULL"):
+def next_alert_id():
+    return str(r.incr("alert_counter"))
+
+
+def create_alert(
+    patientunitstayid,
+    mews_score,
+    severity,
+    reasons,
+    score_type="FULL",
+    alert_id=None,
+):
     """Create the alert in Redis and return its id.
 
     reasons: list of strings.
     """
 
-    alert_id = str(r.incr("alert_counter"))
+    if alert_id is None:
+        alert_id = next_alert_id()
+    else:
+        alert_id = str(alert_id)
+        current = int(r.get("alert_counter") or 0)
+        if int(alert_id) > current:
+            r.set("alert_counter", int(alert_id))
 
     key = f"alert:{alert_id}"
 
@@ -186,17 +212,33 @@ def create_alert(patientunitstayid, mews_score, severity, reasons, score_type="F
     return alert_id
 
 
-def build_alert_doc(alert_id, event, reasons):
+def build_alert_doc(
+    alert_id,
+    event,
+    reasons,
+    analysis_ref=None,
+    window_start=None,
+    rule_version="MEWS_v1",
+    alert_type="MEWS",
+):
     """Build the MongoDB alert document from the common event.
 
     The same alert_id as in Redis is kept, so Ack can update both.
     """
 
+    if window_start is None:
+        window_start = event["offset"]
+
     return {
         "alert_id": int(alert_id),
         "patientunitstayid": event["patientunitstayid"],
+        "type": alert_type,
+        "window_start": int(window_start),
+        "rule_version": rule_version,
+        "analysis_ref": analysis_ref,
         "ts": datetime.fromisoformat(event["ts"]),
         "level": event["level"],
+        "priority": event["level"],
         "mews": event["mews"],
         "score_type": event["score_type"],
         "reasons": reasons,
