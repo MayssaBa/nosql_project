@@ -5,11 +5,11 @@ Test 1: re-insert every row of one stay with identical values -> row count uncha
 Test 2: insert the same primary key with a different heart rate -> still one row
         (value replaced, not duplicated), then restore the original value.
 
-Usage:  python test_idempotence.py [patient_id]
+Usage:  python -m tests.test_idempotence_cassandra [patient_id]
 """
 import sys
 
-from cassandra_module import VitalsStore
+from stockage.cassandra_historique import VitalsStore
 
 with VitalsStore() as store:
     pid = int(sys.argv[1]) if len(sys.argv) > 1 else sorted(store.list_stays())[0]

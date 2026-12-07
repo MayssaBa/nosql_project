@@ -1,7 +1,6 @@
 
-from Redis.redis_connection import r
-from Redis.patient_manager import patient_key
-from Redis.data_quality import LIMITS
+from stockage.redis_etat_courant import r, patient_key
+from metier.qualite_donnees import LIMITS
 
 
 def calculate_adapted_mews(patient_id):

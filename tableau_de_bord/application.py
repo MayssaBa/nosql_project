@@ -1,21 +1,23 @@
-import sys, pathlib
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+"""HealthTwin - tableau de bord Streamlit.
 
-"""HealthTwin - Streamlit dashboard.
-
-Put this file in the HealthTwin folder (next to main.py) and run:
-    pip install streamlit pandas redis
-    streamlit run app.py
+Lancer depuis la racine du depot :
+    python -m streamlit run tableau_de_bord/application.py
 """
 
 import pandas as pd
 import redis
 import streamlit as st
 
-from Redis.redis_connection import r, check_connection, reset_redis
-from Redis.alerts import get_active_alerts, acknowledge_alert
-from Redis.patient_manager import load_patients, get_patient
-from Redis.replay import replay
+import configuration
+from stockage.redis_etat_courant import (
+    acknowledge_alert,
+    get_active_alerts,
+    get_patient,
+    load_patients,
+    r,
+    reset_redis,
+)
+from traitement.rejeu_mesures import replay
 
 st.set_page_config(page_title="HealthTwin", page_icon="🩺", layout="wide")
 
@@ -132,9 +134,9 @@ if run_clicked:
     ):
         # Compute set of patient IDs from vitals CSV
         
-        vitals_path = "imports/redis/vitals_clean.csv"
+        vitals_path = configuration.VITALS_CSV
         ids = set(pd.read_csv(vitals_path, usecols=["patient_id"])["patient_id"].astype(str))
-        load_patients("imports/mongo/patient_clean.csv", only_ids=ids)
+        load_patients(configuration.PATIENTS_CSV, only_ids=ids)
         replay(vitals_path, speed, int(max_events))
     st.sidebar.success("Replay finished.")
 

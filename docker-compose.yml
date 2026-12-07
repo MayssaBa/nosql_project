@@ -1,6 +1,6 @@
 services:
   redis:
-    image: redis:8.8.2
+    image: redis:8.8.5
     container_name: healthtwin-redis
     command: ["redis-server", "--appendonly", "yes"]
     ports: ["6379:6379"]
@@ -10,12 +10,12 @@ services:
     image: cassandra:5.0.9
     container_name: healthtwin-cassandra
     ports: ["9042:9042"]
-    volumes: [cassandra-data:/var/lib/cassandra, ./imports/cassandra:/imports:ro]
+    volumes: [cassandra-data:/var/lib/cassandra]
     healthcheck: {test: ["CMD-SHELL","nodetool status | grep -q '^UN'"], interval: 15s, timeout: 10s, retries: 40, start_period: 40s}
   mongo:
     image: mongo:8.0.32
     container_name: healthtwin-mongo
     ports: ["27017:27017"]
-    volumes: [mongo-data:/data/db, ./imports/mongo:/imports:ro]
+    volumes: [mongo-data:/data/db]
     healthcheck: {test: ["CMD","mongosh","--quiet","--eval","db.runCommand({ping:1})"], interval: 5s, timeout: 5s, retries: 30}
 volumes: {redis-data: {}, cassandra-data: {}, mongo-data: {}}

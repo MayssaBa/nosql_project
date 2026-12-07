@@ -4,3 +4,6 @@
 .venv/
 venv/
 .vscode/
+.pytest_cache/
+.github/modernize/
+_archive/tool_artifacts/

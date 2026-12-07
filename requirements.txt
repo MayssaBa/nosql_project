@@ -1,0 +1,8 @@
+streamlit==1.67.0
+pandas==3.0.1
+redis==8.1.0
+cassandra-driver==3.30.1
+pymongo==4.20.2
+python-dotenv==1.2.4
+pytest==9.2.0
+mongomock==4.3.0

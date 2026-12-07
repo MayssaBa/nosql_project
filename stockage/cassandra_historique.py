@@ -16,7 +16,7 @@ Format shared with the whole team (columns of vitals_clean.csv):
   missing value   not written (UNSET) -> read back as None
 
 Usage:
-    from cassandra_module import VitalsStore
+    from stockage.cassandra_historique import VitalsStore
     with VitalsStore() as store:
         store.insert_measurement(153972, 3000, hr=80, rr=14, spo2=97)
         store.get_latest(153972, 10)
@@ -25,6 +25,9 @@ Usage:
 import time
 from datetime import datetime, timedelta
 
+import pandas as pd
+
+import configuration
 from cassandra.cluster import Cluster
 from cassandra.concurrent import execute_concurrent_with_args
 from cassandra.io.asyncioreactor import AsyncioConnection
@@ -91,6 +94,36 @@ def clean_measurement(vitals):
     return cleaned, ",".join(invalid), converted
 
 
+SIGNALS = ["hr", "rr", "spo2", "temp", "sbp"]
+
+
+def aggregate_by_window(rows, window_minutes=15):
+    """Aggregate measurements per stay and time window.
+
+    Returns mean/min/max for each vital sign, the number of measurements and
+    the number of rows with at least one invalid field.
+    """
+
+    if not rows:
+        return pd.DataFrame()
+
+    data = pd.DataFrame(rows)
+    data["window_start"] = (data["offset_min"] // window_minutes) * window_minutes
+    data["has_invalid"] = data["invalid_fields"].fillna("").ne("").astype(int)
+
+    aggregated = data.groupby(["patient_id", "window_start"]).agg(
+        **{
+            f"{signal}_{stat}": (signal, stat)
+            for signal in SIGNALS
+            for stat in ("mean", "min", "max")
+        },
+        n_measurements=("offset_min", "count"),
+        n_invalid=("has_invalid", "sum"),
+    ).reset_index()
+
+    return aggregated
+
+
 def _params(row):
     """Row dict (keys = COLUMNS) -> parameters of the prepared INSERT."""
     ts = row.get("ts")
@@ -112,8 +145,13 @@ class DockerAddressTranslator(AddressTranslator):
         return "127.0.0.1"
 
 class VitalsStore:
-    def __init__(self, hosts=("127.0.0.1",), port=9042, keyspace="healthtwin",
-                 retries=3):
+    def __init__(
+        self,
+        hosts=configuration.CASSANDRA_HOSTS,
+        port=configuration.CASSANDRA_PORT,
+        keyspace=configuration.CASSANDRA_KEYSPACE,
+        retries=3,
+    ):
         self.retries = retries
         self.cluster = Cluster(
     list(hosts),

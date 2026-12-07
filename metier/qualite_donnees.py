@@ -1,5 +1,4 @@
-from Redis.redis_connection import r
-from Redis.patient_manager import patient_key
+from stockage.redis_etat_courant import r, patient_key
 
 # LIMITS mirror the Cassandra module and the cleaning notebooks expected ranges:
 # respiratory_rate 4-70, temperature 25-45, others unchanged.

@@ -1,6 +1,6 @@
-from Redis.redis_connection import r
-from Redis.data_quality import validate_measurements
-from Redis.mews import calculate_adapted_mews
+from stockage.redis_etat_courant import r
+from metier.qualite_donnees import validate_measurements
+from metier.score_mews import calculate_adapted_mews
 
 PID = "TEST001"
 
