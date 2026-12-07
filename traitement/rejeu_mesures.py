@@ -20,6 +20,7 @@ from stockage.redis_etat_courant import (
     check_connection,
     create_alert,
     get_active_alerts,
+    get_patient,
     load_patients,
     r,
     reset_redis,
@@ -37,16 +38,25 @@ SEVERITY = configuration.SEVERITY
 def load_events(path):
     df = pd.read_csv(
         path,
-        usecols=["patient_id", "offset_min", "hr", "rr", "spo2", "temp", "sbp"],
+        usecols=[
+            configuration.CSV_ID_COLUMN,
+            "offset_min",
+            "hr",
+            "rr",
+            "spo2",
+            "temp",
+            "sbp",
+        ],
     )
     df = df.rename(columns={
+        configuration.CSV_ID_COLUMN: "patientunitstayid",
         "offset_min": "offset",
         "hr": "heart_rate",
         "rr": "respiratory_rate",
         "temp": "temperature",
         "sbp": "systolic_bp",
     })
-    return df.sort_values(["offset", "patient_id"]).reset_index(drop=True)
+    return df.sort_values(["offset", "patientunitstayid"]).reset_index(drop=True)
 
 
 def replay(
@@ -81,7 +91,7 @@ def replay(
 
         previous_offset = offset
 
-        patient_id = str(row.patient_id)
+        patientunitstayid = str(row.patientunitstayid)
 
         values = {
             "temperature": row.temperature,
@@ -92,13 +102,13 @@ def replay(
         }
 
         # 1. Update patient measurements.
-        update_patient_vitals(patient_id, values, offset)
+        update_patient_vitals(patientunitstayid, values, offset)
 
         # 2. Validate measurements (completeness, validity, confidence).
-        validate_measurements(patient_id)
+        validate_measurements(patientunitstayid)
 
         # 3. Calculate FULL or PARTIAL score.
-        result = calculate_adapted_mews(patient_id)
+        result = calculate_adapted_mews(patientunitstayid)
 
         # 4. Ignore unusable scores.
         if result.get("score_usable") != "true":
@@ -112,11 +122,11 @@ def replay(
 
             # Avoid repeated alerts for an unchanged state
             # during this replay session.
-            if SEVERITY[level] > previous_alert_state.get(patient_id, 0):
+            if SEVERITY[level] > previous_alert_state.get(patientunitstayid, 0):
 
                 # Stable fingerprint for this exact event and score.
                 fingerprint = (
-                    f"{patient_id}|{offset}|{level}|"
+                    f"{patientunitstayid}|{offset}|{level}|"
                     f"{score_type}|{result['adapted_mews_score']}"
                 )
 
@@ -125,16 +135,16 @@ def replay(
                     skipped_count += 1
 
                 else:
-                    patient_data = r.hgetall(f"patient:{patient_id}")
+                    patient_data = get_patient(patientunitstayid)
 
                     # Common event: same format for all databases.
-                    event = build_event(patient_id, offset, patient_data)
+                    event = build_event(patientunitstayid, offset, patient_data)
 
                     # List of reasons (array in MongoDB).
                     reasons = alert_reason(patient_data)
 
                     alert_id = create_alert(
-                        patient_id,
+                        patientunitstayid,
                         result["adapted_mews_score"],
                         level,
                         reasons,
@@ -151,11 +161,11 @@ def replay(
 
         # Remember the highest level already alerted; reset when back to NORMAL/LOW
         if level in SEVERITY:
-            previous_alert_state[patient_id] = max(
-                SEVERITY[level], previous_alert_state.get(patient_id, 0)
+            previous_alert_state[patientunitstayid] = max(
+                SEVERITY[level], previous_alert_state.get(patientunitstayid, 0)
             )
         else:
-            previous_alert_state[patient_id] = 0
+            previous_alert_state[patientunitstayid] = 0
 
     print("Replay finished!")
     print(f"New alerts created: {created_count}")
@@ -175,7 +185,7 @@ def print_top_risk(number=10):
     for patient in patients:
 
         print("--------------------------------------")
-        print(f"Patient ID:        {patient['patient_id']}")
+        print(f"Patient ID:        {patient['patientunitstayid']}")
         print(f"Raw score:         {patient.get('adapted_mews_score', 'N/A')}")
         print(f"Normalized score:  {patient.get('normalized_risk_score', 'N/A')}")
         print(f"Risk level:        {patient.get('risk_level', 'UNKNOWN')}")
@@ -201,7 +211,7 @@ def print_alerts():
 
         print("--------------------------------------")
         print(f"Alert ID:       {alert.get('alert_id', 'N/A')}")
-        print(f"Patient ID:     {alert.get('patient_id', 'N/A')}")
+        print(f"Patient ID:     {alert.get('patientunitstayid', 'N/A')}")
         print(f"Raw score:      {alert.get('mews', 'N/A')}")
         print(f"Risk level:     {alert.get('severity', 'N/A')}")
         print(f"Score type:     {alert.get('score_type', 'UNKNOWN')}")
@@ -232,7 +242,10 @@ def main():
 
     # Stays that have vitals (the 177 stays also stored in Cassandra)
     ids = set(
-        pd.read_csv(args.vitals, usecols=["patient_id"])["patient_id"].astype(str)
+        pd.read_csv(
+            args.vitals,
+            usecols=[configuration.CSV_ID_COLUMN],
+        )[configuration.CSV_ID_COLUMN].astype(str)
     )
 
     # Load patient information (only those stays)

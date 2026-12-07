@@ -1,63 +1,44 @@
-
+import configuration
 from stockage.redis_etat_courant import r, patient_key
-from metier.qualite_donnees import LIMITS
 
 
-def calculate_adapted_mews(patient_id):
-    key = patient_key(patient_id)
-    data = r.hgetall(key)
+REQUIRED_WITHOUT_TEMPERATURE = {
+    "heart_rate",
+    "respiratory_rate",
+    "systolic_bp",
+}
 
-    if not data:
-        return {"error": "Patient not found"}
 
-    # Keep the existing project scoring points.
-    specifications = {
-        "heart_rate": {
-            "limits": (20, 250),
-            "score": lambda x: (
-                2 if x <= 40 else
-                1 if x <= 50 else
-                0 if x <= 100 else
-                1 if x <= 110 else
-                2 if x <= 129 else 3
-            ),
-        },
-        "respiratory_rate": {
-            "limits": (4, 80),
-            "score": lambda x: (
-                2 if x <= 8 else
-                0 if x <= 14 else
-                1 if x <= 20 else
-                2 if x <= 29 else 3
-            ),
-        },
-        "systolic_bp": {
-            "limits": (40, 300),
-            "score": lambda x: (
-                3 if x <= 70 else
-                2 if x <= 80 else
-                1 if x <= 100 else
-                0 if x < 200 else 2
-            ),
-        },
-        "temperature": {
-            "limits": (30, 45),
-            "score": lambda x: (
-                2 if x < 35 else
-                0 if x < 38.5 else 2
-            ),
-        },
-    }
+def _points(value, bands):
+    for operator, threshold, points in bands:
+        if operator == "any":
+            return points
+        if operator == "le" and value <= threshold:
+            return points
+        if operator == "lt" and value < threshold:
+            return points
+    return bands[-1][2]
+
+
+def _risk_level(score):
+    for upper, label in configuration.MEWS_RISK_BANDS:
+        if upper is None or score <= upper:
+            return label
+    return configuration.MEWS_RISK_BANDS[-1][1]
+
+
+def score_measurements(measurements):
+    """Score one set of vitals with the adapted MEWS (no database access)."""
 
     values = {}
     missing = []
     invalid = []
     raw_score = 0
 
-    for field, config in specifications.items():
-        raw_value = data.get(field)
+    for field, bands in configuration.MEWS_BANDS.items():
 
-        # A missing temperature is allowed for a PARTIAL score.
+        raw_value = measurements.get(field)
+
         if raw_value is None or raw_value == "":
             missing.append(field)
             continue
@@ -68,26 +49,19 @@ def calculate_adapted_mews(patient_id):
             invalid.append(field)
             continue
 
-        low, high = config["limits"]
+        low, high = configuration.LIMITS[field]
 
         if not low <= value <= high:
             invalid.append(field)
             continue
 
         values[field] = value
-        raw_score += config["score"](value)
-
-    required_without_temperature = {
-        "heart_rate",
-        "respiratory_rate",
-        "systolic_bp",
-    }
+        raw_score += _points(value, bands)
 
     available_fields = set(values)
 
-    # The three non-temperature measurements must all be valid.
     base_measurements_available = (
-        required_without_temperature.issubset(available_fields)
+        REQUIRED_WITHOUT_TEMPERATURE.issubset(available_fields)
     )
 
     temperature_available = "temperature" in available_fields
@@ -100,40 +74,18 @@ def calculate_adapted_mews(patient_id):
     elif temperature_available:
         score_type = "FULL"
         normalized_score = float(raw_score)
-
-        if raw_score == 0:
-            risk_level = "NORMAL"
-        elif raw_score <= 2:
-            risk_level = "LOW"
-        elif raw_score <= 4:
-            risk_level = "MEDIUM"
-        elif raw_score <= 6:
-            risk_level = "HIGH"
-        else:
-            risk_level = "CRITICAL"
+        risk_level = _risk_level(normalized_score)
 
     else:
         score_type = "PARTIAL"
-
-        # Maximum possible score:
-        # FULL = 3 + 3 + 3 + 2 = 11
-        # PARTIAL = 3 + 3 + 3 = 9
-        normalized_score = raw_score * (11 / 9)
-
-        if normalized_score == 0:
-            risk_level = "NORMAL"
-        elif normalized_score <= 2:
-            risk_level = "LOW"
-        elif normalized_score <= 4:
-            risk_level = "MEDIUM"
-        elif normalized_score <= 6:
-            risk_level = "HIGH"
-        else:
-            risk_level = "CRITICAL"
+        normalized_score = raw_score * (
+            configuration.MEWS_MAX_FULL / configuration.MEWS_MAX_PARTIAL
+        )
+        risk_level = _risk_level(normalized_score)
 
     usable = score_type in ("FULL", "PARTIAL")
 
-    result = {
+    return {
         "adapted_mews_score": str(raw_score) if usable else "",
         "normalized_risk_score": (
             str(round(normalized_score, 2)) if usable else ""
@@ -148,13 +100,25 @@ def calculate_adapted_mews(patient_id):
         "score_method": "adapted_4_parameter_project_score",
     }
 
+
+def calculate_adapted_mews(patientunitstayid):
+
+    key = patient_key(patientunitstayid)
+    data = r.hgetall(key)
+
+    if not data:
+        return {"error": "Patient not found"}
+
+    result = score_measurements(data)
+
     r.hset(key, mapping=result)
 
-    if usable:
-        r.zadd("patient_risk", {
-            str(patient_id): normalized_score
-        })
+    if result["score_usable"] == "true":
+        r.zadd(
+            "patient_risk",
+            {str(patientunitstayid): float(result["normalized_risk_score"])},
+        )
     else:
-        r.zrem("patient_risk", str(patient_id))
+        r.zrem("patient_risk", str(patientunitstayid))
 
     return result

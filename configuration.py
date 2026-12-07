@@ -30,7 +30,9 @@ VITALS_CSV = os.getenv("VITALS_CSV", "donnees/propres/vitals_clean.csv")
 PATIENTS_CSV = os.getenv("PATIENTS_CSV", "donnees/propres/patient_clean.csv")
 REPLAY_SPEED = float(os.getenv("REPLAY_SPEED", "60"))
 
-ID_FIELD = "patientunitstayid"
+# The cleaned vitals CSV still uses "patient_id"; it is renamed to
+# patientunitstayid at the load boundary. The CSV itself is not modified.
+CSV_ID_COLUMN = "patient_id"
 
 LIMITS = {
     "heart_rate": (20, 250),
@@ -39,5 +41,47 @@ LIMITS = {
     "temperature": (25, 45),
     "systolic_bp": (40, 300),
 }
+
+MEWS_BANDS = {
+    "heart_rate": [
+        ("le", 40, 2),
+        ("le", 50, 1),
+        ("le", 100, 0),
+        ("le", 110, 1),
+        ("le", 129, 2),
+        ("any", None, 3),
+    ],
+    "respiratory_rate": [
+        ("le", 8, 2),
+        ("le", 14, 0),
+        ("le", 20, 1),
+        ("le", 29, 2),
+        ("any", None, 3),
+    ],
+    "systolic_bp": [
+        ("le", 70, 3),
+        ("le", 80, 2),
+        ("le", 100, 1),
+        ("lt", 200, 0),
+        ("any", None, 2),
+    ],
+    "temperature": [
+        ("lt", 35, 2),
+        ("lt", 38.5, 0),
+        ("any", None, 2),
+    ],
+}
+
+MEWS_MAX_FULL = 11
+MEWS_MAX_PARTIAL = 9
+MEWS_RISK_BANDS = [
+    (0, "NORMAL"),
+    (2, "LOW"),
+    (4, "MEDIUM"),
+    (6, "HIGH"),
+    (None, "CRITICAL"),
+]
+
+QUALITY_PENALTY_PER_PROBLEM = 0.2
 
 SEVERITY = {"MEDIUM": 1, "HIGH": 2, "CRITICAL": 3}

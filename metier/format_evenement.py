@@ -5,7 +5,7 @@ SAME event to Redis, Cassandra and MongoDB.
 
 Example:
 {
-  "patient_id": 141168,          # patientunitstayid, same id everywhere
+  "patientunitstayid": 141168,   # ICU stay id, same id everywhere
   "ts": "2026-01-01T01:35:00",   # SIM_START + observationoffset (minutes)
   "offset": 95,                  # original eICU offset, kept for reference
   "hr": 112, "rr": 24, "spo2": 93, "sbp": 98, "temp": 38.6,
@@ -21,11 +21,8 @@ Example:
 import json
 from datetime import datetime, timedelta
 
-# Fixed start date: eICU only gives offsets in minutes, so we create the
-# simulated "now" ourselves. A constant keeps results identical on every PC.
 SIM_START = datetime(2026, 1, 1, 0, 0, 0)
 
-# Common field name -> field name in the Redis patient hash
 VITAL_FIELDS = {
     "hr": "heart_rate",
     "rr": "respiratory_rate",
@@ -49,14 +46,14 @@ def offset_to_ts(offset):
     return (SIM_START + timedelta(minutes=int(offset))).isoformat()
 
 
-def build_event(patient_id, offset, patient_hash):
+def build_event(patientunitstayid, offset, patient_hash):
     """Build the common event from the Redis patient hash.
 
     Call it AFTER update_patient_vitals, validate_measurements and
     calculate_adapted_mews, so the hash already holds score and quality.
     """
     event = {
-        "patient_id": int(patient_id),
+        "patientunitstayid": int(patientunitstayid),
         "ts": offset_to_ts(offset),
         "offset": int(offset),
     }
@@ -79,7 +76,6 @@ def event_to_json(event):
 
 
 if __name__ == "__main__":
-    # Quick demo with a fake hash (no Redis needed).
     fake = {
         "heart_rate": "112", "respiratory_rate": "24", "spo2": "93",
         "systolic_bp": "98", "temperature": "38.6",

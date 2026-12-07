@@ -1,31 +1,17 @@
+import configuration
 from stockage.redis_etat_courant import r, patient_key
 
-# LIMITS mirror the Cassandra module and the cleaning notebooks expected ranges:
-# respiratory_rate 4-70, temperature 25-45, others unchanged.
-LIMITS = {
-    "heart_rate": (20, 250),
-    "respiratory_rate": (4, 70),
-    "spo2": (50, 100),
-    "temperature": (25, 45),
-    "systolic_bp": (40, 300),
-}
 
-# Confidence = 1.0 minus a penalty for each missing or invalid vital.
-PENALTY_PER_PROBLEM = 0.2
-
-
-def validate_measurements(patient_id):
-
-    key = patient_key(patient_id)
-    data = r.hgetall(key)
+def evaluate_measurements(measurements):
+    """Evaluate completeness, validity and confidence (no database access)."""
 
     valid = []
     invalid = []
     missing = []
 
-    for field, (low, high) in LIMITS.items():
+    for field, (low, high) in configuration.LIMITS.items():
 
-        raw = data.get(field)
+        raw = measurements.get(field)
 
         if raw is None or raw == "":
             missing.append(field)
@@ -42,7 +28,7 @@ def validate_measurements(patient_id):
         else:
             invalid.append(field)
 
-    expected = len(LIMITS)
+    expected = len(configuration.LIMITS)
 
     completeness = round(
         (expected - len(missing)) / expected * 100, 1
@@ -52,19 +38,23 @@ def validate_measurements(patient_id):
         len(valid) / expected * 100, 1
     )
 
-    # Confidence score (0 to 1) shown on the dashboard.
     problems = len(missing) + len(invalid)
-    confidence = round(max(0.0, 1.0 - PENALTY_PER_PROBLEM * problems), 2)
+    confidence = round(
+        max(
+            0.0,
+            1.0 - configuration.QUALITY_PENALTY_PER_PROBLEM * problems,
+        ),
+        2,
+    )
 
-    # Quality label used in the common event format.
     if invalid:
-        quality = "invalid"      # at least one impossible value
+        quality = "invalid"
     elif missing:
-        quality = "partial"      # nothing wrong, but some vitals missing
+        quality = "partial"
     else:
         quality = "ok"
 
-    result = {
+    return {
         "data_completeness_pct": completeness,
         "data_validity_pct": validity,
         "valid_count": len(valid),
@@ -74,6 +64,11 @@ def validate_measurements(patient_id):
         "quality": quality,
     }
 
+
+def validate_measurements(patientunitstayid):
+
+    key = patient_key(patientunitstayid)
+    result = evaluate_measurements(r.hgetall(key))
     r.hset(key, mapping=result)
 
     return result

@@ -1,6 +1,6 @@
 import csv
 import math
-from datetime import datetime
+from datetime import datetime, timezone
 
 import redis
 
@@ -17,8 +17,8 @@ r = redis.Redis(
 )
 
 
-def patient_key(patient_id):
-    return f"patient:{patient_id}"
+def patient_key(patientunitstayid):
+    return f"patient:{patientunitstayid}"
 
 
 def check_connection():
@@ -59,13 +59,13 @@ def load_patients(path=configuration.PATIENTS_CSV, only_ids=None):
 
         for patient in reader:
 
-            patient_id = patient["patientunitstayid"]
+            patientunitstayid = patient["patientunitstayid"]
 
-            if only_ids is not None and patient_id not in only_ids:
+            if only_ids is not None and patientunitstayid not in only_ids:
                 continue
 
             patient_data = {
-                "patientunitstayid": patient_id,
+                "patientunitstayid": patientunitstayid,
                 "gender": patient.get("gender", ""),
                 "age": patient.get("age", ""),
                 "hospitalid": patient.get("hospitalid", ""),
@@ -79,16 +79,16 @@ def load_patients(path=configuration.PATIENTS_CSV, only_ids=None):
                 if v is not None and str(v).strip() != ""
             }
 
-            r.hset(patient_key(patient_id), mapping=patient_data)
+            r.hset(patient_key(patientunitstayid), mapping=patient_data)
 
             count += 1
 
     print(f"{count} patients loaded into Redis!")
 
 
-def update_patient_vitals(patient_id, values, offset):
+def update_patient_vitals(patientunitstayid, values, offset):
 
-    key = patient_key(patient_id)
+    key = patient_key(patientunitstayid)
 
     measurements = {}
 
@@ -113,9 +113,9 @@ def update_patient_vitals(patient_id, values, offset):
     return r.hgetall(key)
 
 
-def get_patient(patient_id):
+def get_patient(patientunitstayid):
 
-    return r.hgetall(patient_key(patient_id))
+    return r.hgetall(patient_key(patientunitstayid))
 
 
 def alert_reason(patient):
@@ -156,7 +156,7 @@ def alert_reason(patient):
     return reasons if reasons else ["Elevated MEWS score"]
 
 
-def create_alert(patient_id, mews_score, severity, reasons, score_type="FULL"):
+def create_alert(patientunitstayid, mews_score, severity, reasons, score_type="FULL"):
     """Create the alert in Redis and return its id.
 
     reasons: list of strings.
@@ -171,7 +171,7 @@ def create_alert(patient_id, mews_score, severity, reasons, score_type="FULL"):
     with r.pipeline(transaction=True) as pipe:
         pipe.hset(key, mapping={
             "alert_id": alert_id,
-            "patient_id": str(patient_id),
+            "patientunitstayid": str(patientunitstayid),
             "mews": str(mews_score),
             "severity": severity,
             "reason": reason_text,
@@ -194,7 +194,7 @@ def build_alert_doc(alert_id, event, reasons):
 
     return {
         "alert_id": int(alert_id),
-        "patient_id": event["patient_id"],
+        "patientunitstayid": event["patientunitstayid"],
         "ts": datetime.fromisoformat(event["ts"]),
         "level": event["level"],
         "mews": event["mews"],
@@ -236,7 +236,7 @@ def acknowledge_alert(alert_id):
         return False
 
     r.hset(key, "acknowledged", "true")
-    r.hset(key, "acknowledged_at", datetime.utcnow().isoformat())
+    r.hset(key, "acknowledged_at", datetime.now(timezone.utc).isoformat())
     r.expire(key, configuration.ACK_TTL_SECONDS)
 
     r.srem("active_alerts", str(alert_id))
@@ -253,11 +253,11 @@ def top_risk_patients(number=10):
 
     patients = []
 
-    for patient_id, ranking_score in ranked:
-        patient = r.hgetall(patient_key(patient_id))
+    for patientunitstayid, ranking_score in ranked:
+        patient = r.hgetall(patient_key(patientunitstayid))
         patients.append(
             {
-                "patient_id": patient_id,
+                "patientunitstayid": patientunitstayid,
                 "ranking_score": ranking_score,
                 **patient,
             }

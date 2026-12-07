@@ -61,14 +61,14 @@ def fetch_ranking(limit=None):
     if not ranked:
         return pd.DataFrame()
     pipe = r.pipeline()
-    for pid, _ in ranked:
-        pipe.hgetall(f"patient:{pid}")
+    for patientunitstayid, _ in ranked:
+        pipe.hgetall(f"patient:{patientunitstayid}")
     hashes = pipe.execute()
     rows = []
-    for (pid, score), h in zip(ranked, hashes):
+    for (patientunitstayid, score), h in zip(ranked, hashes):
         rows.append(
             {
-                "Patient": pid,
+                "Patient": patientunitstayid,
                 "Risk level": h.get("risk_level", "UNKNOWN"),
                 "Normalized": round(float(score), 2),
                 "Raw MEWS": h.get("adapted_mews_score", ""),
@@ -132,10 +132,13 @@ if run_clicked:
         f"Loading patients and replaying {int(max_events)} events "
         "(reading the large CSVs can take a moment)..."
     ):
-        # Compute set of patient IDs from vitals CSV
-        
         vitals_path = configuration.VITALS_CSV
-        ids = set(pd.read_csv(vitals_path, usecols=["patient_id"])["patient_id"].astype(str))
+        ids = set(
+            pd.read_csv(
+                vitals_path,
+                usecols=[configuration.CSV_ID_COLUMN],
+            )[configuration.CSV_ID_COLUMN].astype(str)
+        )
         load_patients(configuration.PATIENTS_CSV, only_ids=ids)
         replay(vitals_path, speed, int(max_events))
     st.sidebar.success("Replay finished.")
@@ -198,7 +201,7 @@ def dashboard():
             score_type = "PARTIAL" if "(PARTIAL score:" in reason else "FULL"
             cols = st.columns([1, 2, 2, 6, 2])
             cols[0].write(f"#{a['alert_id']}")
-            cols[1].write(f"Patient {a['patient_id']}")
+            cols[1].write(f"Patient {a['patientunitstayid']}")
             cols[2].markdown(badge(a.get("severity", "")), unsafe_allow_html=True)
             cols[3].write(
                 f"{reason}  \n_MEWS {a.get('mews', 'N/A')} · {score_type}_"
@@ -210,12 +213,15 @@ def dashboard():
     # --- Patient detail ---
     with tab_patient:
         options = df_all["Patient"].tolist()[:500]
-        pid = st.selectbox("Patient", options, key="patient_select")
-        p = get_patient(pid)
+        patientunitstayid = st.selectbox(
+            "Patient", options, key="patient_select"
+        )
+        p = get_patient(patientunitstayid)
         if p:
             level = p.get("risk_level", "UNKNOWN")
             st.markdown(
-                f"### Patient {pid} &nbsp; {badge(level)}", unsafe_allow_html=True
+                f"### Patient {patientunitstayid} &nbsp; {badge(level)}",
+                unsafe_allow_html=True,
             )
             m = st.columns(len(VITALS))
             for col, (field, label, unit) in zip(m, VITALS):

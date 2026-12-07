@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from pymongo import MongoClient
 
@@ -30,7 +30,7 @@ class MongoStore:
 
     def acknowledge_alert(self, alert_id, acked_by=None):
         """Mark an alert as acknowledged and record the nurse action."""
-        now = datetime.utcnow()
+        now = datetime.now(timezone.utc)
         result = self.alerts.update_one(
             {"alert_id": int(alert_id)},
             {

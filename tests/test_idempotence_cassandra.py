@@ -5,7 +5,7 @@ Test 1: re-insert every row of one stay with identical values -> row count uncha
 Test 2: insert the same primary key with a different heart rate -> still one row
         (value replaced, not duplicated), then restore the original value.
 
-Usage:  python -m tests.test_idempotence_cassandra [patient_id]
+Usage:  python -m tests.test_idempotence_cassandra [patientunitstayid]
 """
 import sys
 
