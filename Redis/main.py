@@ -1,13 +1,16 @@
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 import argparse
 
-from redis_connection import r, check_connection
-from patient_manager import load_patients
-from replay import replay
-from dashboard_queries import (
+from Redis.redis_connection import r, check_connection, reset_redis
+from Redis.patient_manager import load_patients
+from Redis.replay import replay
+from Redis.dashboard_queries import (
     show_top_risk,
     show_alerts
 )
+import pandas as pd
 
 
 def main():
@@ -18,18 +21,14 @@ def main():
 
     parser.add_argument(
         "--patients",
-        default="data/patient_clean.csv"
+        default="imports/mongo/patient_clean.csv"
     )
 
     parser.add_argument(
-        "--periodic",
-        default="data/vitalPeriodic.csv"
+        "--vitals",
+        default="imports/redis/vitals_clean.csv"
     )
 
-    parser.add_argument(
-        "--aperiodic",
-        default="data/vitalAperiodic.csv"
-    )
 
     parser.add_argument(
         "--speed",
@@ -54,28 +53,19 @@ def main():
         return
 
     if args.reset:
+        reset_redis()
 
-        for key in r.scan_iter("patient:*"):
-            r.delete(key)
+     # Stays that have vitals (the 177 stays also stored in Cassandra)
+    ids = set(
+        pd.read_csv(args.vitals, usecols=["patient_id"])["patient_id"].astype(str)
+    )
 
-        for key in r.scan_iter("alert:*"):
-            r.delete(key)
-
-        r.delete(
-            "patient_risk",
-            "active_alerts",
-            "alert_counter"
-        )
-
-        print("Redis project data reset!")
-
-    # Load patient information
-    load_patients(args.patients)
+    # Load patient information (only those stays)
+    load_patients(args.patients, only_ids=ids)
 
     # Simulate incoming measurements
     replay(
-        args.periodic,
-        args.aperiodic,
+        args.vitals,
         args.speed,
         args.max_events
     )

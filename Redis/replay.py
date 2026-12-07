@@ -1,95 +1,42 @@
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+
 import argparse
 import time
 import pandas as pd
 
-from redis_connection import check_connection, r
-from patient_manager import update_patient_vitals
-from data_quality import validate_measurements
-from mews import calculate_adapted_mews
-from alerts import create_alert, alert_reason, build_alert_doc
-from event import build_event
+from Redis.redis_connection import check_connection, r
+from Redis.patient_manager import update_patient_vitals
+from Redis.data_quality import validate_measurements
+from Redis.mews import calculate_adapted_mews
+from Redis.alerts import create_alert, alert_reason, build_alert_doc
+from Redis.event import build_event
 
 
-PERIODIC_COLUMNS = {
-    "patientunitstayid": "patient_id",
-    "observationoffset": "offset",
-    "temperature": "temperature",
-    "sao2": "spo2",
-    "heartrate": "heart_rate",
-    "respiration": "respiratory_rate",
-    "systemicsystolic": "invasive_systolic_bp",
-}
 
-APERIODIC_COLUMNS = {
-    "patientunitstayid": "patient_id",
-    "observationoffset": "offset",
-    "noninvasivesystolic": "noninvasive_systolic_bp",
-}
-
-# Redis Set: remembers which replay events already created alerts.
 ALERT_DEDUP_KEY = "replay_alert_dedup"
 
+# Severity order used to decide whether a patient got worse
+SEVERITY = {"MEDIUM": 1, "HIGH": 2, "CRITICAL": 3}
 
-def load_events(periodic_path, aperiodic_path):
-
-    periodic = pd.read_csv(
-        periodic_path,
-        usecols=list(PERIODIC_COLUMNS)
-    )
-
-    periodic = periodic.rename(columns=PERIODIC_COLUMNS)
-
-    aperiodic = pd.read_csv(
-        aperiodic_path,
-        usecols=list(APERIODIC_COLUMNS)
-    )
-
-    aperiodic = aperiodic.rename(columns=APERIODIC_COLUMNS)
-
-    events = pd.concat(
-        [periodic, aperiodic],
-        ignore_index=True,
-        sort=False
-    )
-
-    events = events.sort_values(
-        ["patient_id", "offset"],
-        kind="stable"
-    )
-
-    events = events.groupby(
-        ["patient_id", "offset"],
-        as_index=False
-    ).last()
-
-    events["systolic_bp"] = (
-        events["invasive_systolic_bp"].combine_first(
-            events["noninvasive_systolic_bp"]
-        )
-    )
-
-    columns = [
-        "patient_id",
-        "offset",
-        "temperature",
-        "spo2",
-        "heart_rate",
-        "respiratory_rate",
-        "systolic_bp"
-    ]
-
-    return events[columns].sort_values(
-        ["offset", "patient_id"],
-        kind="stable"
-    )
+def load_events(path):
+    df = pd.read_csv(path, usecols=["patient_id", "offset_min", "hr", "rr", "spo2", "temp", "sbp"])
+    df = df.rename(columns={
+        "offset_min": "offset",
+        "hr": "heart_rate",
+        "rr": "respiratory_rate",
+        "temp": "temperature",
+        "sbp": "systolic_bp",
+    })
+    return df.sort_values(["offset", "patient_id"]).reset_index(drop=True)
 
 
-def replay(periodic_path, aperiodic_path, speed=60, max_events=None):
+def replay(vitals_path, speed=60, max_events=None):
 
     if not check_connection():
         return
 
-    events = load_events(periodic_path, aperiodic_path)
+    events = load_events(vitals_path)
 
     if max_events is not None:
         events = events.head(max_events)
@@ -137,7 +84,6 @@ def replay(periodic_path, aperiodic_path, speed=60, max_events=None):
 
         # 4. Ignore unusable scores.
         if result.get("score_usable") != "true":
-            previous_alert_state.pop(patient_id, None)
             continue
 
         level = result["risk_level"]
@@ -150,7 +96,7 @@ def replay(periodic_path, aperiodic_path, speed=60, max_events=None):
 
             # Avoid repeated alerts for an unchanged state
             # during this replay session.
-            if previous_alert_state.get(patient_id) != current_state:
+            if SEVERITY[level] > previous_alert_state.get(patient_id, 0):
 
                 # Stable fingerprint for this exact event and score.
                 fingerprint = (
@@ -191,8 +137,13 @@ def replay(periodic_path, aperiodic_path, speed=60, max_events=None):
 
                     created_count += 1
 
-        # 6. Remember the latest state during this session.
-        previous_alert_state[patient_id] = current_state
+        # Remember the highest level already alerted; reset when back to NORMAL/LOW
+        if level in SEVERITY:
+            previous_alert_state[patient_id] = max(
+                SEVERITY[level], previous_alert_state.get(patient_id, 0)
+            )
+        else:
+            previous_alert_state[patient_id] = 0
 
     print("Replay finished!")
     print(f"New alerts created: {created_count}")
@@ -204,14 +155,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
-        "--periodic",
-        default="data/vitalPeriodic.csv"
+        "--vitals",
+        default="imports/redis/vitals_clean.csv"
     )
 
-    parser.add_argument(
-        "--aperiodic",
-        default="data/vitalAperiodic.csv"
-    )
 
     parser.add_argument(
         "--speed",
@@ -228,8 +175,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     replay(
-        args.periodic,
-        args.aperiodic,
+        args.vitals,
         args.speed,
         args.max_events
     )

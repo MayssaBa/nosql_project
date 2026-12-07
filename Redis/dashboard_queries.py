@@ -1,10 +1,9 @@
-
-from redis_connection import r
-from alerts import get_active_alerts
-from patient_manager import get_patient
+from Redis.redis_connection import r
+from Redis.alerts import get_active_alerts
 
 
 def show_top_risk(number=10):
+    """Print the N riskiest patients (Sorted Set: highest score first)."""
 
     patients = r.zrevrange(
         "patient_risk",
@@ -23,17 +22,12 @@ def show_top_risk(number=10):
 
         patient = r.hgetall(f"patient:{patient_id}")
 
-        raw_score = patient.get("adapted_mews_score", "N/A")
-        normalized_score = patient.get("normalized_risk_score", "N/A")
-        risk_level = patient.get("risk_level", "UNKNOWN")
-        score_type = patient.get("score_type", "UNKNOWN")
-
         print("--------------------------------------")
         print(f"Patient ID:        {patient_id}")
-        print(f"Raw score:         {raw_score}")
-        print(f"Normalized score:  {normalized_score}")
-        print(f"Risk level:        {risk_level}")
-        print(f"Score type:        {score_type}")
+        print(f"Raw score:         {patient.get('adapted_mews_score', 'N/A')}")
+        print(f"Normalized score:  {patient.get('normalized_risk_score', 'N/A')}")
+        print(f"Risk level:        {patient.get('risk_level', 'UNKNOWN')}")
+        print(f"Score type:        {patient.get('score_type', 'UNKNOWN')}")
         print(f"Ranking score:     {ranking_score:.2f}")
 
     print("--------------------------------------")
@@ -42,6 +36,7 @@ def show_top_risk(number=10):
 
 
 def show_alerts():
+    """Print all active alerts (Set active_alerts + one Hash per alert)."""
 
     alerts = get_active_alerts()
 
@@ -53,49 +48,14 @@ def show_alerts():
 
     for alert in alerts:
 
-        reason = alert.get("reason", "")
-
-        # The replay function adds this text to PARTIAL alerts.
-        if "(PARTIAL score:" in reason:
-            score_type = "PARTIAL"
-        else:
-            score_type = "FULL"
-
         print("--------------------------------------")
         print(f"Alert ID:       {alert.get('alert_id', 'N/A')}")
         print(f"Patient ID:     {alert.get('patient_id', 'N/A')}")
         print(f"Raw score:      {alert.get('mews', 'N/A')}")
         print(f"Risk level:     {alert.get('severity', 'N/A')}")
-        print(f"Score type:     {score_type}")
-        print(f"Reason:         {reason}")
+        print(f"Score type:     {alert.get('score_type', 'UNKNOWN')}")
+        print(f"Reason:         {alert.get('reason', '')}")
 
     print("--------------------------------------")
 
     return alerts
-
-
-def show_patient(patient_id):
-
-    patient = get_patient(patient_id)
-
-    print(f"\n========== PATIENT {patient_id} ==========")
-
-    if not patient:
-        print("Patient not found!")
-        return None
-
-    fields = [
-        ("Patient ID", patient_id),
-        ("Raw score", patient.get("adapted_mews_score", "N/A")),
-        ("Normalized score", patient.get("normalized_risk_score", "N/A")),
-        ("Risk level", patient.get("risk_level", "UNKNOWN")),
-        ("Score type", patient.get("score_type", "UNKNOWN")),
-        ("Score usable", patient.get("score_usable", "false")),
-        ("Missing fields", patient.get("score_missing_fields", "")),
-        ("Invalid fields", patient.get("score_invalid_fields", "")),
-    ]
-
-    for label, value in fields:
-        print(f"{label}: {value}")
-
-    return patient

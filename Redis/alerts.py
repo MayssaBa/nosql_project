@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from redis_connection import r
+from Redis.redis_connection import r
 
 
 def alert_reason(patient):
@@ -54,20 +54,20 @@ def create_alert(patient_id, mews_score, severity, reasons, score_type="FULL"):
     key = f"alert:{alert_id}"
 
     reason_text = ", ".join(reasons)
-    if score_type == "PARTIAL":
-        reason_text += " (PARTIAL score: temperature missing)"
+    # Score type is stored in the hash field 'score_type', not in the reason
 
-    r.hset(key, mapping={
-        "alert_id": alert_id,
-        "patient_id": str(patient_id),
-        "mews": str(mews_score),
-        "severity": severity,
-        "reason": reason_text,
-        "score_type": score_type,
-        "acknowledged": "false"
-    })
-
-    r.sadd("active_alerts", alert_id)
+    with r.pipeline(transaction=True) as pipe:
+        pipe.hset(key, mapping={
+            "alert_id": alert_id,
+            "patient_id": str(patient_id),
+            "mews": str(mews_score),
+            "severity": severity,
+            "reason": reason_text,
+            "score_type": score_type,
+            "acknowledged": "false"
+        })
+        pipe.sadd("active_alerts", alert_id)
+        pipe.execute()
 
     print(f"Alert created: {alert_id}")
 
@@ -93,7 +93,7 @@ def build_alert_doc(alert_id, event, reasons):
             for k in ("hr", "rr", "spo2", "sbp", "temp",
                       "confidence", "quality")
         },
-        "status": "open",
+        "status": "OPEN",
         "acked_by": None,
         "acked_at": None,
     }
@@ -124,9 +124,13 @@ def acknowledge_alert(alert_id):
         return False
 
     r.hset(key, "acknowledged", "true")
+    r.hset(key, "acknowledged_at", datetime.utcnow().isoformat())
+    r.expire(key, ACK_TTL_SECONDS)  # 24h TTL; long-term history in MongoDB
 
     r.srem("active_alerts", str(alert_id))
 
     print(f"Alert {alert_id} acknowledged!")
+
+    # TODO MongoDB: update alert status and insert a nurse_action
 
     return True

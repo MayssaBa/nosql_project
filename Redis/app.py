@@ -1,3 +1,6 @@
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+
 """HealthTwin - Streamlit dashboard.
 
 Put this file in the HealthTwin folder (next to main.py) and run:
@@ -9,10 +12,10 @@ import pandas as pd
 import redis
 import streamlit as st
 
-from redis_connection import r
-from alerts import get_active_alerts, acknowledge_alert
-from patient_manager import load_patients, get_patient
-from replay import replay
+from Redis.redis_connection import r, check_connection, reset_redis
+from Redis.alerts import get_active_alerts, acknowledge_alert
+from Redis.patient_manager import load_patients, get_patient
+from Redis.replay import replay
 
 st.set_page_config(page_title="HealthTwin", page_icon="🩺", layout="wide")
 
@@ -38,7 +41,7 @@ VITALS = [
 def redis_ok():
     try:
         return r.ping()
-    except redis.ConnectionError:
+    except (redis.RedisError, OSError):
         return False
 
 
@@ -119,24 +122,20 @@ run_clicked = c1.button("▶ Run replay", use_container_width=True, type="primar
 reset_clicked = c2.button("🗑 Reset", use_container_width=True)
 
 if reset_clicked:
-    for pattern in ("patient:*", "alert:*"):
-        for key in r.scan_iter(pattern):
-            r.delete(key)
-    r.delete("patient_risk", "active_alerts", "alert_counter", "replay_alert_dedup")
-    st.sidebar.success("Project data reset.")
+        reset_redis()
 
 if run_clicked:
+
     with st.spinner(
         f"Loading patients and replaying {int(max_events)} events "
         "(reading the large CSVs can take a moment)..."
     ):
-        load_patients("data/patient_clean.csv")
-        replay(
-            "data/vitalPeriodic.csv",
-            "data/vitalAperiodic.csv",
-            speed,
-            int(max_events),
-        )
+        # Compute set of patient IDs from vitals CSV
+        
+        vitals_path = "imports/redis/vitals_clean.csv"
+        ids = set(pd.read_csv(vitals_path, usecols=["patient_id"])["patient_id"].astype(str))
+        load_patients("imports/mongo/patient_clean.csv", only_ids=ids)
+        replay(vitals_path, speed, int(max_events))
     st.sidebar.success("Replay finished.")
 
 

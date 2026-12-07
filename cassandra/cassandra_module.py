@@ -1,5 +1,5 @@
 """
-HealthTwin - Cassandra module (Person 2)
+HealthTwin - Cassandra module 
 
 Documented Python interface used by the pipeline / dashboard.
 Cassandra = HISTORY of vital signs (one partition per ICU stay, ordered by time).
@@ -109,9 +109,7 @@ def _params(row):
 
 class DockerAddressTranslator(AddressTranslator):
     def translate(self, addr):
-        if addr == "172.20.0.2":
-            return "127.0.0.1"
-        return addr
+        return "127.0.0.1"
 
 class VitalsStore:
     def __init__(self, hosts=("127.0.0.1",), port=9042, keyspace="healthtwin",

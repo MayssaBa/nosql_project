@@ -1,12 +1,13 @@
-from redis_connection import r
-from patient_manager import patient_key
+from Redis.redis_connection import r
+from Redis.patient_manager import patient_key
 
-
+# LIMITS mirror the Cassandra module and the cleaning notebooks expected ranges:
+# respiratory_rate 4-70, temperature 25-45, others unchanged.
 LIMITS = {
     "heart_rate": (20, 250),
-    "respiratory_rate": (4, 80),
+    "respiratory_rate": (4, 70),
     "spo2": (50, 100),
-    "temperature": (30, 45),
+    "temperature": (25, 45),
     "systolic_bp": (40, 300),
 }
 
