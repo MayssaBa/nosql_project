@@ -1,74 +1,43 @@
 # HealthTwin
 
-Prototype de jumeau numerique pour le suivi des patients en reanimation :
-etat courant dans Redis, historique dans Cassandra, alertes et actions dans
-MongoDB, tableau de bord Streamlit.
+Experimental digital-twin prototype for monitoring intensive-care patients
+(eICU-CRD data). Current state in Redis, history in Cassandra, records and
+alerts in MongoDB, Streamlit dashboard.
 
-## Prerequis
+> Study prototype, **not a medical device**. Time is **simulated**
+> (`2026-01-01` + `offset_min`).
+
+## Prerequisites
 
 - Python 3.13
 - Docker Desktop (Redis, Cassandra, MongoDB)
 
-## Installation
+## Install
 
 ```bash
 docker compose up -d
-python -m pip install -r requirements.txt
+py -m pip install -r requirements.txt
 ```
 
-## Commandes
+Copy `.env.example` to `.env` if you need to change hosts or paths.
 
-Toutes les commandes s'executent depuis la racine du depot avec `python -m`.
+## Run
 
-Rejouer les mesures (remplit l'etat courant Redis) :
+From the repository root:
 
 ```bash
-python -m traitement.rejeu_mesures --reset
-python -m traitement.rejeu_mesures --speed 0 --max-events 5000
+py -m traitement.rejeu_mesures --reset
+py -m traitement.rejeu_mesures --speed 0 --max-events 5000
+py -m streamlit run tableau_de_bord/application.py
 ```
 
-Tableau de bord :
+## Tests
 
 ```bash
-python -m streamlit run tableau_de_bord/application.py
+py -m pytest
 ```
 
-Tests :
+## Guide
 
-```bash
-python -m pytest
-```
-
-## Donnees
-
-- `donnees/brutes/` : fichiers eICU bruts (`vitalPeriodic.csv`, `vitalAperiodic.csv`).
-- `donnees/propres/` : CSV nettoyes. `vitals_clean.csv` est la source partagee
-  unique ; les noms de fichiers sont conserves car les notebooks les produisent.
-- `notebooks/` : notebooks de nettoyage et d'analyse (contenu inchange).
-
-## Configuration
-
-Copier `.env.example` vers `.env` et adapter si besoin. Les valeurs par defaut
-pointent vers `localhost` et `donnees/propres/`.
-
-## Structure
-
-```text
-configuration.py            Parametres et chemins partages
-metier/                     Regles metier (qualite, score MEWS, evenement)
-stockage/                   Adaptateurs Redis, Cassandra, MongoDB
-traitement/                 Rejeu des mesures et CLI
-tableau_de_bord/            Application Streamlit
-tests/                      Tests
-notebooks/                  Nettoyage et analyses
-donnees/brutes/             Donnees eICU brutes
-donnees/propres/            Donnees nettoyees partagees
-```
-
-## Services Docker
-
-| Service   | Image            | Port  |
-|-----------|------------------|-------|
-| redis     | redis:8.8.5      | 6379  |
-| cassandra | cassandra:5.0.9  | 9042  |
-| mongo     | mongo:8.0.32     | 27017 |
+- `HealthTwin_Guide.pdf` (English) — simple project overview.
+- `HealthTwin_Guide_FR.pdf` (français) — guide + glossaire technique + données utilisées.
