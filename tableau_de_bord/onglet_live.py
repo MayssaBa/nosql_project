@@ -1,5 +1,7 @@
 """Onglet Live - affichage en temps réel depuis Redis."""
 
+from turtle import st
+
 import pandas as pd
 
 import configuration

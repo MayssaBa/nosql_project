@@ -1,5 +1,7 @@
 """Onglet Historique - affichage des mesures depuis Cassandra."""
 
+from turtle import st
+
 import pandas as pd
 
 import configuration

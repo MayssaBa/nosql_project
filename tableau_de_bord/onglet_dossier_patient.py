@@ -1,5 +1,6 @@
 """Onglet Dossier Patient - affichage des dossiers patients depuis MongoDB."""
 
+import pandas as pd
 import streamlit as st
 
 import configuration
