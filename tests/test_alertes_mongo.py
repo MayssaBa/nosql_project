@@ -249,3 +249,22 @@ def test_alert_links_analysis_ref():
     assert alert["analysis_ref"] == analysis_ref
     assert len(analyses) == 1
     assert analyses[0]["window_start"] == 95
+
+
+def test_create_indexes_creates_only_agreed_indexes():
+    store = make_store()
+    store.create_indexes()
+
+    def names(collection):
+        return sorted(index["name"] for index in collection.list_indexes())
+
+    assert names(store.patients) == ["_id_", "unique_patientunitstayid"]
+    assert names(store.analyses) == ["_id_", "unique_patient_window"]
+    assert names(store.alerts) == [
+        "_id_",
+        "patientunitstayid_created_at",
+        "status_created_at",
+        "unique_alert_id",
+        "unique_patient_type_window_rule",
+    ]
+    assert names(store.nurse_actions) == ["_id_", "alert_id"]

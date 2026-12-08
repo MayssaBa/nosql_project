@@ -6,40 +6,49 @@ Test 2: insert the same primary key with a different heart rate -> still one row
         (value replaced, not duplicated), then restore the original value.
 
 Usage:  python -m tests.test_idempotence_cassandra [patientunitstayid]
+
+The checks run only when this file is executed as a script, so importing it
+( pytest collection ) never touches the live Cassandra cluster.
 """
 import sys
 
 from stockage.cassandra_historique import VitalsStore
 
-with VitalsStore() as store:
-    pid = int(sys.argv[1]) if len(sys.argv) > 1 else sorted(store.list_stays())[0]
-    rows = store.get_all(pid)
-    before = store.count(pid)
-    print(f"Stay {pid}: {before} rows in Cassandra ({len(rows)} read back)")
 
-    # ---- Test 1: identical re-insertion ----
-    for r in rows:
-        store.insert_row(r)
-    after = store.count(pid)
-    ok1 = after == before
-    print(f"Test 1 - re-inserted {len(rows)} identical rows: "
-          f"count {before} -> {after}   {'PASS' if ok1 else 'FAIL'}")
+def main():
+    with VitalsStore() as store:
+        pid = int(sys.argv[1]) if len(sys.argv) > 1 else sorted(store.list_stays())[0]
+        rows = store.get_all(pid)
+        before = store.count(pid)
+        print(f"Stay {pid}: {before} rows in Cassandra ({len(rows)} read back)")
 
-    # ---- Test 2: same key, different value ----
-    sample = next((r for r in rows if r["hr"] is not None), None)
-    if sample is None:
-        print("Test 2 - skipped (no heart rate value in this stay)")
-        ok2 = True
-    else:
-        off, original = sample["offset_min"], sample["hr"]
-        store.insert_row(dict(sample, hr=original + 1))
-        n_changed = store.count(pid)
-        value_now = store.get_range(pid, off, off)[0]["hr"]
-        store.insert_row(sample)                      # restore
-        value_back = store.get_range(pid, off, off)[0]["hr"]
-        ok2 = (n_changed == before and value_now == original + 1
-               and value_back == original and store.count(pid) == before)
-        print(f"Test 2 - offset {off}: hr {original} -> {value_now} -> {value_back}, "
-              f"count stays {n_changed}   {'PASS' if ok2 else 'FAIL'}")
+        # ---- Test 1: identical re-insertion ----
+        for r in rows:
+            store.insert_row(r)
+        after = store.count(pid)
+        ok1 = after == before
+        print(f"Test 1 - re-inserted {len(rows)} identical rows: "
+              f"count {before} -> {after}   {'PASS' if ok1 else 'FAIL'}")
 
-    print("\nRESULT:", "PASS - no duplicate rows" if (ok1 and ok2) else "FAIL")
+        # ---- Test 2: same key, different value ----
+        sample = next((r for r in rows if r["hr"] is not None), None)
+        if sample is None:
+            print("Test 2 - skipped (no heart rate value in this stay)")
+            ok2 = True
+        else:
+            off, original = sample["offset_min"], sample["hr"]
+            store.insert_row(dict(sample, hr=original + 1))
+            n_changed = store.count(pid)
+            value_now = store.get_range(pid, off, off)[0]["hr"]
+            store.insert_row(sample)                      # restore
+            value_back = store.get_range(pid, off, off)[0]["hr"]
+            ok2 = (n_changed == before and value_now == original + 1
+                   and value_back == original and store.count(pid) == before)
+            print(f"Test 2 - offset {off}: hr {original} -> {value_now} -> {value_back}, "
+                  f"count stays {n_changed}   {'PASS' if ok2 else 'FAIL'}")
+
+        print("\nRESULT:", "PASS - no duplicate rows" if (ok1 and ok2) else "FAIL")
+
+
+if __name__ == "__main__":
+    main()

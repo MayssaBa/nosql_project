@@ -27,6 +27,7 @@ class MongoStore:
         self.actions = self.nurse_actions
 
     def create_indexes(self):
+        """Create the agreed indexes and drop any other index."""
         self.patients.create_index(
             "patientunitstayid",
             unique=True,
@@ -36,10 +37,9 @@ class MongoStore:
             [
                 ("patientunitstayid", ASCENDING),
                 ("window_start", ASCENDING),
-                ("rule_version", ASCENDING),
             ],
             unique=True,
-            name="unique_patient_window_rule",
+            name="unique_patient_window",
         )
         self.alerts.create_index(
             [
@@ -51,7 +51,43 @@ class MongoStore:
             unique=True,
             name="unique_patient_type_window_rule",
         )
-        self.nurse_actions.create_index("alert_id")
+        self.alerts.create_index(
+            "alert_id",
+            unique=True,
+            name="unique_alert_id",
+        )
+        self.alerts.create_index(
+            [("status", ASCENDING), ("created_at", ASCENDING)],
+            name="status_created_at",
+        )
+        self.alerts.create_index(
+            [
+                ("patientunitstayid", ASCENDING),
+                ("created_at", ASCENDING),
+            ],
+            name="patientunitstayid_created_at",
+        )
+        self.nurse_actions.create_index("alert_id", name="alert_id")
+
+        agreed = {
+            self.patients: {"_id_", "unique_patientunitstayid"},
+            self.analyses: {"_id_", "unique_patient_window"},
+            self.alerts: {
+                "_id_",
+                "unique_patient_type_window_rule",
+                "unique_alert_id",
+                "status_created_at",
+                "patientunitstayid_created_at",
+            },
+            self.nurse_actions: {"_id_", "alert_id"},
+        }
+        for collection, names in agreed.items():
+            for index in collection.list_indexes():
+                if index["name"] not in names:
+                    try:
+                        collection.drop_index(index["name"])
+                    except Exception:
+                        pass
 
     def save_patient(self, patient_doc):
         doc = dict(patient_doc)
@@ -163,6 +199,7 @@ class MongoStore:
         doc["window_start"] = int(doc["window_start"])
         if "alert_id" in doc:
             doc["alert_id"] = int(doc["alert_id"])
+        doc.setdefault("created_at", doc.get("ts") or datetime.now(timezone.utc))
 
         query = {
             "patientunitstayid": doc["patientunitstayid"],
@@ -186,12 +223,14 @@ class MongoStore:
             saved = self.create_alert(alert_doc)
             return saved["alert_id"] if saved else None
 
+        doc = dict(alert_doc)
+        doc.setdefault("created_at", doc.get("ts") or datetime.now(timezone.utc))
         self.alerts.update_one(
-            {"alert_id": alert_doc["alert_id"]},
-            {"$setOnInsert": alert_doc},
+            {"alert_id": doc["alert_id"]},
+            {"$setOnInsert": doc},
             upsert=True,
         )
-        return alert_doc["alert_id"]
+        return doc["alert_id"]
 
     def list_alerts(self, status=None, priority=None, patient=None, period=None):
         query = {}
@@ -204,9 +243,9 @@ class MongoStore:
             query["patientunitstayid"] = int(patient)
         if period is not None:
             start, end = period
-            query["ts"] = {"$gte": start, "$lt": end}
+            query["created_at"] = {"$gte": start, "$lt": end}
 
-        return list(self.alerts.find(query).sort("ts", -1))
+        return list(self.alerts.find(query).sort("created_at", -1))
 
     def acknowledge_alert(self, alert_id, acked_by=None):
         now = datetime.now(timezone.utc)
@@ -241,7 +280,11 @@ class MongoStore:
 
     def get_open_alerts(self, limit=100):
         """Return the most recent open alerts."""
-        cursor = self.alerts.find({"status": "OPEN"}).sort("ts", -1).limit(limit)
+        cursor = (
+            self.alerts.find({"status": "OPEN"})
+            .sort("created_at", -1)
+            .limit(limit)
+        )
         return list(cursor)
 
     def close(self):
