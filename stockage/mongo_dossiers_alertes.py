@@ -488,3 +488,17 @@ class MongoStore:
 
     def close(self):
         self.client.close()
+
+    def list_patient_ids(self):
+        """Return sorted list of distinct patientunitstayid from patients collection."""
+        return sorted(self.patients.distinct("patientunitstayid"))
+
+    def get_alert_actions(self, alert_id):
+        """Return nurse actions history for a given alert_id, sorted by timestamp."""
+        try:
+            actions = list(
+                self.nurse_actions.find({"alert_id": int(alert_id)}).sort("ts", 1)
+            )
+            return actions
+        except Exception:
+            return []

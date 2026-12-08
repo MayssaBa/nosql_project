@@ -1,4 +1,64 @@
 """HealthTwin - tableau de bord Streamlit (5 onglets).
+import pandas as pd
+import configuration
+
+from stockage.mongo_dossiers_alertes import MongoStore
+from traitement.rejeu_mesures import replay
+
+from tableau_de_bord.onglet_live import tab_live
+from tableau_de_bord.onglet_historique import tab_historique
+from tableau_de_bord.onglet_dossier_patient import tab_dossier_patient
+from tableau_de_bord.onglet_alertes import tab_alertes
+from tableau_de_bord.onglet_indicateurs import tab_indicateurs
+import socket
+import pandas as pd
+import streamlit as st
+import configuration
+
+from stockage.mongo_dossiers_alertes import MongoStore
+from traitement.rejeu_mesures import replay
+
+from tableau_de_bord.onglet_live import tab_live
+from tableau_de_bord.onglet_historique import tab_historique
+from tableau_de_bord.onglet_dossier_patient import tab_dossier_patient
+from tableau_de_bord.onglet_alertes import tab_alertes
+from tableau_de_bord.onglet_indicateurs import tab_indicateurs
+
+st.set_page_config(page_title="HealthTwin", page_icon="🩺", layout="wide")
+
+
+def redis_ok():
+    try:
+        with socket.create_connection(
+            (configuration.REDIS_HOST, configuration.REDIS_PORT), timeout=3
+        ):
+            return True
+    except OSError:
+        return False
+
+
+def open_mongo_store():
+    store = None
+    try:
+        store = MongoStore(server_selection_timeout_ms=3000)
+        store.client.admin.command("ping")
+        return store
+    except Exception:
+        if store is not None:
+            try:
+                store.close()
+            except Exception:
+                pass
+        return None
+
+import streamlit as st
+import configuration
+
+Lancer depuis la racine du depot :
+    py -m streamlit run tableau_de_bord/application.py
+"""
+import socket
+"""HealthTwin - tableau de bord Streamlit (5 onglets).
 
 Lancer depuis la racine du depot :
     py -m streamlit run tableau_de_bord/application.py
