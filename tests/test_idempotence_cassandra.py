@@ -1,16 +1,22 @@
 """
-Plan step 4 - re-running writes must not create duplicate rows.
+Live Cassandra tests.
 
+Script (step 4) - re-running writes must not create duplicate rows:
 Test 1: re-insert every row of one stay with identical values -> row count unchanged.
 Test 2: insert the same primary key with a different heart rate -> still one row
         (value replaced, not duplicated), then restore the original value.
 
 Usage:  python -m tests.test_idempotence_cassandra [patientunitstayid]
 
-The checks run only when this file is executed as a script, so importing it
-( pytest collection ) never touches the live Cassandra cluster.
+pytest - test_aggregate_stay_windows_on_live_cassandra checks the window
+aggregation against the live cluster (skipped when Cassandra is down).
+
+The script checks run only when this file is executed as a script, so
+importing it (pytest collection) never touches the live cluster.
 """
 import sys
+
+import pytest
 
 from stockage.cassandra_historique import VitalsStore
 
@@ -52,3 +58,25 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def test_aggregate_stay_windows_on_live_cassandra():
+    """One aggregate row per 15-minute window of one stay, all rows counted."""
+    try:
+        store = VitalsStore(connect_timeout=5, control_connection_timeout=5)
+    except Exception as exc:
+        pytest.skip(f"live Cassandra not reachable: {exc}")
+
+    try:
+        stays = sorted(store.list_stays())
+        if not stays:
+            pytest.skip("vitals_by_stay is empty")
+
+        pid = stays[0]
+        windows = store.aggregate_stay_windows(pid, window_minutes=15)
+
+        assert not windows.empty
+        assert (windows["window_start"] % 15 == 0).all()
+        assert int(windows["n_measurements"].sum()) == store.count(pid)
+    finally:
+        store.close()

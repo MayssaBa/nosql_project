@@ -5,6 +5,13 @@ from pymongo import ASCENDING, MongoClient
 import configuration
 
 
+def _as_utc(value):
+    """Return the instant as a timezone-aware UTC datetime (BSON UTC date)."""
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
 class MongoStore:
     """Patients, analyses, alerts and nurse actions stored in MongoDB."""
 
@@ -199,7 +206,11 @@ class MongoStore:
         doc["window_start"] = int(doc["window_start"])
         if "alert_id" in doc:
             doc["alert_id"] = int(doc["alert_id"])
-        doc.setdefault("created_at", doc.get("ts") or datetime.now(timezone.utc))
+        if doc.get("ts") is not None:
+            doc["ts"] = _as_utc(doc["ts"])
+        doc["created_at"] = _as_utc(
+            doc.get("created_at") or doc.get("ts") or datetime.now(timezone.utc)
+        )
 
         query = {
             "patientunitstayid": doc["patientunitstayid"],
@@ -224,7 +235,11 @@ class MongoStore:
             return saved["alert_id"] if saved else None
 
         doc = dict(alert_doc)
-        doc.setdefault("created_at", doc.get("ts") or datetime.now(timezone.utc))
+        if doc.get("ts") is not None:
+            doc["ts"] = _as_utc(doc["ts"])
+        doc["created_at"] = _as_utc(
+            doc.get("created_at") or doc.get("ts") or datetime.now(timezone.utc)
+        )
         self.alerts.update_one(
             {"alert_id": doc["alert_id"]},
             {"$setOnInsert": doc},
@@ -286,6 +301,167 @@ class MongoStore:
             .limit(limit)
         )
         return list(cursor)
+
+    def count_alerts_by_priority_and_status(self):
+        """How many alerts are there for each priority/status combination?"""
+        pipeline = [
+            {
+                "$group": {
+                    "_id": {"priority": "$priority", "status": "$status"},
+                    "count": {"$sum": 1},
+                }
+            },
+            {"$sort": {"count": -1}},
+        ]
+        return list(self.alerts.aggregate(pipeline))
+
+    def acknowledgement_delay_stats(self):
+        """How long does a nurse take to acknowledge an alert?
+
+        Never-acknowledged alerts are excluded from the mean and the median
+        and counted separately. Delays are in milliseconds.
+        """
+        middle_two = {
+            "$avg": [
+                {
+                    "$arrayElemAt": [
+                        "$sorted_delays",
+                        {
+                            "$floor": {
+                                "$divide": [
+                                    {"$subtract": [{"$size": "$sorted_delays"}, 1]},
+                                    2,
+                                ]
+                            }
+                        },
+                    ]
+                },
+                {
+                    "$arrayElemAt": [
+                        "$sorted_delays",
+                        {
+                            "$ceil": {
+                                "$divide": [
+                                    {"$subtract": [{"$size": "$sorted_delays"}, 1]},
+                                    2,
+                                ]
+                            }
+                        },
+                    ]
+                },
+            ]
+        }
+        pipeline = [
+            {
+                "$group": {
+                    "_id": None,
+                    "acked": {
+                        "$sum": {"$cond": [{"$eq": ["$status", "ACKED"]}, 1, 0]}
+                    },
+                    "never_acked": {
+                        "$sum": {"$cond": [{"$eq": ["$status", "ACKED"]}, 0, 1]}
+                    },
+                    "mean_ms": {
+                        "$avg": {
+                            "$cond": [
+                                {"$eq": ["$status", "ACKED"]},
+                                {"$subtract": ["$acked_at", "$created_at"]},
+                                "$$REMOVE",
+                            ]
+                        }
+                    },
+                    "delays": {
+                        "$push": {
+                            "$cond": [
+                                {"$eq": ["$status", "ACKED"]},
+                                {"$subtract": ["$acked_at", "$created_at"]},
+                                "$$REMOVE",
+                            ]
+                        }
+                    },
+                }
+            },
+            {
+                "$project": {
+                    "_id": 0,
+                    "acked": 1,
+                    "never_acked": 1,
+                    "mean_ms": 1,
+                    "sorted_delays": {
+                        "$sortArray": {"input": "$delays", "sortBy": 1}
+                    },
+                }
+            },
+            {
+                "$project": {
+                    "acked": 1,
+                    "never_acked": 1,
+                    "mean_ms": 1,
+                    "median_ms": {
+                        "$cond": [
+                            {"$gt": [{"$size": "$sorted_delays"}, 0]},
+                            middle_two,
+                            None,
+                        ]
+                    },
+                }
+            },
+        ]
+        result = list(self.alerts.aggregate(pipeline))
+        if not result:
+            return {
+                "acked": 0,
+                "never_acked": 0,
+                "mean_ms": None,
+                "median_ms": None,
+            }
+        return result[0]
+
+    def top_stays_by_mews(self, limit=10):
+        """Which stays reach the highest MEWS and how many high-risk analyses?"""
+        pipeline = [
+            {
+                "$group": {
+                    "_id": "$patientunitstayid",
+                    "max_mews": {"$max": "$mews_score"},
+                    "high_risk_analyses": {
+                        "$sum": {
+                            "$cond": [
+                                {
+                                    "$in": [
+                                        "$risk_level",
+                                        ["HIGH", "CRITICAL"],
+                                    ]
+                                },
+                                1,
+                                0,
+                            ]
+                        }
+                    },
+                }
+            },
+            {"$sort": {"max_mews": -1, "high_risk_analyses": -1}},
+            {"$limit": int(limit)},
+        ]
+        return list(self.analyses.aggregate(pipeline))
+
+    def alerts_by_hour(self):
+        """In which hour of the simulated timeline were the alerts raised?"""
+        pipeline = [
+            {
+                "$group": {
+                    "_id": {
+                        "$dateToString": {
+                            "format": "%Y-%m-%d %H:00",
+                            "date": "$created_at",
+                        }
+                    },
+                    "count": {"$sum": 1},
+                }
+            },
+            {"$sort": {"_id": 1}},
+        ]
+        return list(self.alerts.aggregate(pipeline))
 
     def close(self):
         self.client.close()

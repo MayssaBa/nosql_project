@@ -290,6 +290,15 @@ class VitalsStore:
             q += f" LIMIT {int(limit)}"
         return [r["patientunitstayid"] for r in self.session.execute(q)]
 
+    def aggregate_stay_windows(self, patientunitstayid, window_minutes=15):
+        """How do the vital signs of one stay evolve per time window?
+
+        Reads every row of the stay and returns one aggregate row per window
+        (mean/min/max per signal, number of measurements, invalid rows).
+        """
+        rows = self.get_all(patientunitstayid)
+        return aggregate_by_window(rows, window_minutes)
+
     def close(self):
         self.cluster.shutdown()
 

@@ -1,6 +1,8 @@
 from datetime import datetime
+import statistics
 
 import mongomock
+import pytest
 
 from metier.format_evenement import build_event
 from stockage.mongo_dossiers_alertes import MongoStore
@@ -268,3 +270,86 @@ def test_create_indexes_creates_only_agreed_indexes():
         "unique_patient_type_window_rule",
     ]
     assert names(store.nurse_actions) == ["_id_", "alert_id"]
+
+
+def test_count_alerts_by_priority_and_status():
+    store = make_store()
+    store.create_indexes()
+    for alert_id, window in ((1, 95), (2, 100), (3, 105)):
+        store.create_alert(make_structured_alert(alert_id, window_start=window))
+    store.acknowledge_alert(1, "nurse")
+    store.acknowledge_alert(2, "nurse")
+
+    assert store.count_alerts_by_priority_and_status() == [
+        {"_id": {"priority": "HIGH", "status": "ACKED"}, "count": 2},
+        {"_id": {"priority": "HIGH", "status": "OPEN"}, "count": 1},
+    ]
+
+
+def test_top_stays_by_mews():
+    store = make_store()
+    store.create_indexes()
+    store.save_patient(make_patient(1))
+    store.save_patient(make_patient(2))
+    store.save_analysis(make_analysis(patientunitstayid=1, window_start=0))
+    store.save_analysis(
+        dict(
+            make_analysis(patientunitstayid=1, window_start=15),
+            mews_score=9.0,
+            risk_level="CRITICAL",
+        )
+    )
+    store.save_analysis(make_analysis(patientunitstayid=2, window_start=0))
+
+    assert store.top_stays_by_mews() == [
+        {"_id": 1, "max_mews": 9.0, "high_risk_analyses": 2},
+        {"_id": 2, "max_mews": 6.0, "high_risk_analyses": 1},
+    ]
+
+
+def test_alerts_by_hour():
+    store = make_store()
+    store.create_indexes()
+    store.create_alert(make_structured_alert(1, window_start=95))
+
+    assert store.alerts_by_hour() == [
+        {"_id": "2026-01-01 01:00", "count": 1}
+    ]
+
+
+def test_acknowledgement_delay_stats_on_live_mongodb():
+    """mongomock has no $sortArray: the delay pipeline runs on live MongoDB."""
+    store = None
+    try:
+        store = MongoStore(server_selection_timeout_ms=2000)
+        store.client.admin.command("ping")
+    except Exception as exc:
+        if store is not None:
+            store.close()
+        pytest.skip(f"live MongoDB not reachable: {exc}")
+
+    try:
+        stats = store.acknowledgement_delay_stats()
+        total = store.alerts.count_documents({})
+        docs = list(
+            store.alerts.find(
+                {"status": "ACKED"},
+                {"acked_at": 1, "created_at": 1},
+            )
+        )
+        delays = sorted(
+            (doc["acked_at"] - doc["created_at"]).total_seconds() * 1000
+            for doc in docs
+        )
+
+        assert set(stats) == {"acked", "never_acked", "mean_ms", "median_ms"}
+        assert stats["acked"] == len(delays)
+        assert stats["never_acked"] == total - len(delays)
+        if delays:
+            assert abs(stats["mean_ms"] - statistics.fmean(delays)) < 1e-6
+            assert abs(stats["median_ms"] - statistics.median(delays)) < 1e-6
+        else:
+            assert stats["mean_ms"] is None
+            assert stats["median_ms"] is None
+    finally:
+        store.close()
