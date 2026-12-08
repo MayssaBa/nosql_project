@@ -211,6 +211,9 @@ class MongoStore:
         doc["created_at"] = _as_utc(
             doc.get("created_at") or doc.get("ts") or datetime.now(timezone.utc)
         )
+        doc["created_real_at"] = _as_utc(
+            doc.get("created_real_at") or datetime.now(timezone.utc)
+        )
 
         query = {
             "patientunitstayid": doc["patientunitstayid"],
@@ -240,6 +243,9 @@ class MongoStore:
         doc["created_at"] = _as_utc(
             doc.get("created_at") or doc.get("ts") or datetime.now(timezone.utc)
         )
+        doc["created_real_at"] = _as_utc(
+            doc.get("created_real_at") or datetime.now(timezone.utc)
+        )
         self.alerts.update_one(
             {"alert_id": doc["alert_id"]},
             {"$setOnInsert": doc},
@@ -268,7 +274,7 @@ class MongoStore:
             {"alert_id": int(alert_id), "status": "OPEN"},
             {
                 "$set": {
-                    "status": "ACKED",
+                    "status": "ACKNOWLEDGED",
                     "acked_by": acked_by,
                     "acked_at": now,
                 }
@@ -318,9 +324,19 @@ class MongoStore:
     def acknowledgement_delay_stats(self):
         """How long does a nurse take to acknowledge an alert?
 
-        Never-acknowledged alerts are excluded from the mean and the median
-        and counted separately. Delays are in milliseconds.
+        Measures acked_at - created_real_at (real wall-clock, in ms).
+        Never-acknowledged alerts, and alerts acknowledged before
+        created_real_at existed, are excluded from the mean and the median
+        and counted separately.
         """
+        measurable = {
+            "$and": [
+                {"$eq": ["$status", "ACKNOWLEDGED"]},
+                {"$gt": ["$created_real_at", None]},
+                {"$gt": ["$acked_at", None]},
+            ]
+        }
+        delay = {"$subtract": ["$acked_at", "$created_real_at"]}
         middle_two = {
             "$avg": [
                 {
@@ -355,29 +371,33 @@ class MongoStore:
             {
                 "$group": {
                     "_id": None,
-                    "acked": {
-                        "$sum": {"$cond": [{"$eq": ["$status", "ACKED"]}, 1, 0]}
-                    },
+                    "acked": {"$sum": {"$cond": [measurable, 1, 0]}},
                     "never_acked": {
-                        "$sum": {"$cond": [{"$eq": ["$status", "ACKED"]}, 0, 1]}
-                    },
-                    "mean_ms": {
-                        "$avg": {
+                        "$sum": {
                             "$cond": [
-                                {"$eq": ["$status", "ACKED"]},
-                                {"$subtract": ["$acked_at", "$created_at"]},
-                                "$$REMOVE",
+                                {"$eq": ["$status", "ACKNOWLEDGED"]},
+                                0,
+                                1,
                             ]
                         }
                     },
+                    "missing_created_real_at": {
+                        "$sum": {
+                            "$cond": [
+                                {
+                                    "$and": [
+                                        {"$eq": ["$status", "ACKNOWLEDGED"]},
+                                        {"$not": [measurable]},
+                                    ]
+                                },
+                                1,
+                                0,
+                            ]
+                        }
+                    },
+                    "mean_ms": {"$avg": {"$cond": [measurable, delay, "$$REMOVE"]}},
                     "delays": {
-                        "$push": {
-                            "$cond": [
-                                {"$eq": ["$status", "ACKED"]},
-                                {"$subtract": ["$acked_at", "$created_at"]},
-                                "$$REMOVE",
-                            ]
-                        }
+                        "$push": {"$cond": [measurable, delay, "$$REMOVE"]}
                     },
                 }
             },
@@ -386,6 +406,7 @@ class MongoStore:
                     "_id": 0,
                     "acked": 1,
                     "never_acked": 1,
+                    "missing_created_real_at": 1,
                     "mean_ms": 1,
                     "sorted_delays": {
                         "$sortArray": {"input": "$delays", "sortBy": 1}
@@ -396,6 +417,7 @@ class MongoStore:
                 "$project": {
                     "acked": 1,
                     "never_acked": 1,
+                    "missing_created_real_at": 1,
                     "mean_ms": 1,
                     "median_ms": {
                         "$cond": [
@@ -412,6 +434,7 @@ class MongoStore:
             return {
                 "acked": 0,
                 "never_acked": 0,
+                "missing_created_real_at": 0,
                 "mean_ms": None,
                 "median_ms": None,
             }

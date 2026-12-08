@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 import statistics
 
 import mongomock
@@ -120,7 +120,7 @@ def test_acknowledge_alert_updates_document_and_creates_action():
     assert store.acknowledge_alert(1, "nurse") is True
 
     saved = store.alerts.find_one({"alert_id": 1})
-    assert saved["status"] == "ACKED"
+    assert saved["status"] == "ACKNOWLEDGED"
     assert saved["acked_by"] == "nurse"
     assert saved["acked_at"] is not None
 
@@ -281,7 +281,7 @@ def test_count_alerts_by_priority_and_status():
     store.acknowledge_alert(2, "nurse")
 
     assert store.count_alerts_by_priority_and_status() == [
-        {"_id": {"priority": "HIGH", "status": "ACKED"}, "count": 2},
+        {"_id": {"priority": "HIGH", "status": "ACKNOWLEDGED"}, "count": 2},
         {"_id": {"priority": "HIGH", "status": "OPEN"}, "count": 1},
     ]
 
@@ -321,7 +321,7 @@ def test_acknowledgement_delay_stats_on_live_mongodb():
     """mongomock has no $sortArray: the delay pipeline runs on live MongoDB."""
     store = None
     try:
-        store = MongoStore(server_selection_timeout_ms=2000)
+        store = MongoStore(server_selection_timeout_ms=5000)
         store.client.admin.command("ping")
     except Exception as exc:
         if store is not None:
@@ -331,20 +331,37 @@ def test_acknowledgement_delay_stats_on_live_mongodb():
     try:
         stats = store.acknowledgement_delay_stats()
         total = store.alerts.count_documents({})
-        docs = list(
+        acked_docs = list(
             store.alerts.find(
-                {"status": "ACKED"},
-                {"acked_at": 1, "created_at": 1},
+                {"status": "ACKNOWLEDGED"},
+                {"acked_at": 1, "created_real_at": 1},
             )
         )
+        measurable = [
+            doc
+            for doc in acked_docs
+            if doc.get("created_real_at") is not None
+            and doc.get("acked_at") is not None
+        ]
         delays = sorted(
-            (doc["acked_at"] - doc["created_at"]).total_seconds() * 1000
-            for doc in docs
+            (doc["acked_at"] - doc["created_real_at"]).total_seconds() * 1000
+            for doc in measurable
         )
 
-        assert set(stats) == {"acked", "never_acked", "mean_ms", "median_ms"}
+        assert set(stats) == {
+            "acked",
+            "never_acked",
+            "missing_created_real_at",
+            "mean_ms",
+            "median_ms",
+        }
         assert stats["acked"] == len(delays)
-        assert stats["never_acked"] == total - len(delays)
+        assert stats["missing_created_real_at"] == len(acked_docs) - len(delays)
+        assert (
+            stats["acked"] + stats["never_acked"]
+            + stats["missing_created_real_at"]
+            == total
+        )
         if delays:
             assert abs(stats["mean_ms"] - statistics.fmean(delays)) < 1e-6
             assert abs(stats["median_ms"] - statistics.median(delays)) < 1e-6
@@ -353,3 +370,21 @@ def test_acknowledgement_delay_stats_on_live_mongodb():
             assert stats["median_ms"] is None
     finally:
         store.close()
+
+
+def test_create_alert_stamps_created_real_at_as_utc():
+    store = make_store()
+    store.create_indexes()
+
+    alert = store.create_alert(make_structured_alert(1, window_start=95))
+
+    # default clients (pymongo and mongomock) read BSON UTC dates back naive
+    def as_utc(value):
+        if value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value.astimezone(timezone.utc)
+
+    created_real = as_utc(alert["created_real_at"])
+    assert alert["created_real_at"] is not None
+    assert created_real.utcoffset().total_seconds() == 0
+    assert as_utc(alert["created_at"]) < created_real
